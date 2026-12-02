@@ -20,7 +20,7 @@ It still needs [midi_patchbay](https://github.com/rio-rattenrudel/midi_patchbay/
 * power on your SID device and play sid tunes in Sidplay5 (emulator and data transfer run simultaneously)
 
 # implemented changes
-* 64 Bit binary, runs on macOS 10.15 or higher
+* 64 Bit binary, runs on macOS 12.0 or higher
 * supports Intel and Apple Silicon
 * code compiles now on latest Xcode
 * auto-update feature disabled (for now)
@@ -33,3 +33,25 @@ It still needs [midi_patchbay](https://github.com/rio-rattenrudel/midi_patchbay/
 * Xcode still complains about missing UI constraints and OpenGL
 * ~~starting with macOS 11, the toolbar height is smaller and the track info is cut off, stepping through subtunes is now a little bit tricky~~
 
+
+
+# Project layout and SIDPlayer framework
+
+Application code is organized under `App` by feature. Shared playback coordination lives in
+`Shared/Playback`. Quick Look and Spotlight live under `Extensions`. The app and Quick Look
+link the bundled `Frameworks/SIDPlayer.framework`. The former static SID library targets have
+been replaced by this dependency.
+
+`SPPlaybackSession` adapts existing playback settings and coordinates Core Audio and USB workers.
+Each session owns its player. Preview and export sessions use software output. The main player
+can automatically select Pico, SIDBlaster, or reSIDfp. The `SPPlaybackBackend` preference selects
+0 for automatic selection, 1 for reSIDfp, 2 for reSID, 3 for SIDBlaster, and 4 for Pico.
+
+Metadata and MD5 calculation use the framework's `SIDTuneDocument`.
+`SongLengthDatabase` delegates HVSC song lengths to `SIDSongLengthDatabase`, with support for
+`Songlengths.md5` and legacy `Songlengths.txt`. The framework retains millisecond precision.
+The existing app interface rounds positive durations to seconds.
+
+The STIL browser uses `SIDSTILDatabase`, backed by libsidplayfp STILView. Its background full-text
+index uses entries returned by STILView. The framework also exposes directory comments and
+optional BUGlist lookups.
