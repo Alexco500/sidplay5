@@ -1054,7 +1054,15 @@ AudioCoreDriverNew* audioDriver = nil;
 // ----------------------------------------------------------------------------
 - (IBAction) showAboutPanel:(id)sender
 {
-    NSString *libraryVersions = [NSString stringWithFormat:@"Uses libsidplayfp v%@ · libresidfp v%@",PlayerLibSidplayWrapper.libraryVersion, SIDChip.libraryVersion];
+    NSBundle *frameworkBundle = [NSBundle bundleForClass:PlayerLibSidplayWrapper.class];
+    NSString *frameworkVersion = [frameworkBundle objectForInfoDictionaryKey:@"CFBundleShortVersionString"];
+    NSString *libraryVersions = [NSString stringWithFormat:
+        @"SIDPlayer.framework v%@\n"
+        @"libsidplayfp v%@ · libresidfp v%@ · reSID v%@\n"
+        @"SIDBlaster v%@ · USBSID-Pico v%@",
+        frameworkVersion, PlayerLibSidplayWrapper.libraryVersion, SIDChip.libraryVersion,
+        SIDReSIDChip.libraryVersion, [SIDHardwareDevice versionForBackend:SIDBackendSIDBlaster],
+        [SIDHardwareDevice versionForBackend:SIDBackendUSBSIDPico]];
     NSString *copyright = [NSBundle.mainBundle objectForInfoDictionaryKey:@"NSHumanReadableCopyright"];
     NSString *footer = libraryVersions;
     if (copyright.length > 0) {

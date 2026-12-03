@@ -354,6 +354,8 @@ typedef NS_ENUM(NSInteger, SIDCombinedWaveforms) {
 @interface SIDHardwareDevice : NSObject <SIDDevice>
 - (instancetype)init NS_UNAVAILABLE;
 + (instancetype)new NS_UNAVAILABLE;
+/// Returns the USB component version without opening a device. Software backends return nil.
++ (nullable NSString *)versionForBackend:(SIDBackend)backend NS_SWIFT_NAME(version(for:));
 /// Opens one SIDBlaster, or a Pico board with access to chip indices 0 through sidIndex.
 - (nullable instancetype)initWithBackend:(SIDBackend)backend
                              deviceIndex:(NSUInteger)deviceIndex
@@ -361,7 +363,7 @@ typedef NS_ENUM(NSInteger, SIDCombinedWaveforms) {
                                    error:(NSError **)error NS_DESIGNATED_INITIALIZER;
 @property (nonatomic, readonly, copy) NSString *backendIdentifier;
 @property (nonatomic, readonly, copy) NSString *backendName;
-/// Version of the framework's USB session adapter. Firmware version is device-specific.
+/// Component version for this backend. USBSID-Pico reports the upstream driver version.
 @property (nonatomic, readonly, copy) NSString *backendVersion;
 @property (nonatomic, readonly, nullable) NSError *lastError;
 - (void)reset;
