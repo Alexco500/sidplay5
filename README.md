@@ -26,16 +26,12 @@ It still needs [midi_patchbay](https://github.com/rio-rattenrudel/midi_patchbay/
 * auto-update feature disabled (for now)
 * supports new song length database format
 * expanded toolbar (old Mac OS X look&feel)
-* SIDBlaster USB support (still not complete, digi songs will have issues)
-* uses now libsidplayerfp (https://github.com/libsidplayfp/libsidplayfp)
+* uses sidplayer.framework (https://github.com/Alexco500/sidplayer), with supports SIDBlaster USB and USBSID-Pico devices
 
 # still need to fix
 * Xcode still complains about missing UI constraints and OpenGL
-* ~~starting with macOS 11, the toolbar height is smaller and the track info is cut off, stepping through subtunes is now a little bit tricky~~
 
-
-
-# Project layout and SIDPlayer framework
+# Project layout and SIDPlayer framework (new with 5.2.0)
 
 Application code is organized under `App` by feature. Shared playback coordination lives in
 `Shared/Playback`. Quick Look and Spotlight live under `Extensions`. The app and Quick Look
