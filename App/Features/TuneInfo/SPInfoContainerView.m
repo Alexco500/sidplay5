@@ -2,6 +2,8 @@
 #import "SPOscilloscopeView.h"
 #import "SPColorProvider.h"
 #import "SPPlayerWindow.h"
+#import "SPMixerView.h"
+#import "SPPlaybackSession.h"
 
 
 
@@ -35,22 +37,55 @@ static const float desiredContainerWidth = 415.0f;
 
 
 // ----------------------------------------------------------------------------
-- (void) awakeFromNib
-// ----------------------------------------------------------------------------
+- (void)awakeFromNib
 {
-	//[self setWantsLayer:YES];
-
-	/*
-	[[NSNotificationCenter defaultCenter] addObserver:self
-											 selector:@selector(windowDidResize:)
-												 name:NSWindowDidResizeNotification
-											   object:[self window]];
-	*/
+    [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(refreshSIDChoices:)
+                                                 name:SPTuneChangedNotification object:nil];
 }
 
+- (void)refreshSIDChoices:(NSNotification *)notification
+{
+    if (notification && notification.object != ownerWindow) return;
 
-#define CALLIMP(imp,object,sel,args...) (*imp)(object, @selector(sel) , ##args)
-#define GETIMP(class,sel) [class methodForSelector:@selector(sel)];
+    SPPlaybackSession *player = ownerWindow.player;
+    const NSUInteger count = player.installedSIDCount;
+    if (_selectedSIDIndex >= count) _selectedSIDIndex = 0;
+
+    NSMutableArray<NSString *> *titles = [NSMutableArray arrayWithCapacity:count];
+    for (NSUInteger chip = 0; chip < count; ++chip) {
+        uint16_t address = [player sidAddressAtIndex:chip];
+        NSString *title = address ? [NSString stringWithFormat:@"SID %lu ($%04X)", (unsigned long)(chip + 1), (unsigned int)address]
+                                  : [NSString stringWithFormat:@"SID %lu", (unsigned long)(chip + 1)];
+        [titles addObject:title];
+    }
+    if (!count) [titles addObject:@"No SID"];
+
+    for (NSPopUpButton *selector in @[registerSIDSelector, mixerSIDSelector]) {
+        [selector removeAllItems];
+        [selector addItemsWithTitles:titles];
+        [selector selectItemAtIndex:_selectedSIDIndex];
+        selector.enabled = count > 1;
+    }
+    [self refreshSIDViews];
+}
+
+- (IBAction)changeSelectedSID:(NSPopUpButton *)sender
+{
+    const NSInteger selected = sender.indexOfSelectedItem;
+    if (selected < 0 || (NSUInteger)selected >= ownerWindow.player.installedSIDCount) return;
+
+    _selectedSIDIndex = (NSUInteger)selected;
+    [registerSIDSelector selectItemAtIndex:selected];
+    [mixerSIDSelector selectItemAtIndex:selected];
+    [self refreshSIDViews];
+}
+
+- (void)refreshSIDViews
+{
+    [sidRegisterView setNeedsDisplay:YES];
+    [(SPMixerView *)infoViews[MIXER_CONTAINER_INDEX] refreshVoiceControls];
+}
+
 
 // ----------------------------------------------------------------------------
 - (void) updateAnimatedViews
@@ -59,24 +94,13 @@ static const float desiredContainerWidth = 415.0f;
 	if (self.hidden || !self.window.visible || ![NSApplication sharedApplication].active)
 		return;
 		
-    if (![ownerWindow audioDriverIsAvailable])
-		return;
+    SPInfoView *oscilloscopeInfoView = infoViews[OSCILLOSCOPE_CONTAINER_INDEX];
+    if (oscilloscopeInfoView && !oscilloscopeInfoView.isCollapsed && ownerWindow.audioDriverIsPlaying)
+        [oscilloscopeView setNeedsDisplay:YES];
 
-    if (![ownerWindow audioDriverIsPlaying])
-		return;
-			
-	//static IMP oscDisplayImp = GETIMP(oscilloscopeView, display);
-	//static IMP sidRegisterDisplayImp = GETIMP(sidRegisterView, display);
-																		
-	SPInfoView* oscilloscopeInfoView = infoViews[OSCILLOSCOPE_CONTAINER_INDEX];
-	if (oscilloscopeInfoView && ![oscilloscopeInfoView isCollapsed])
-		[oscilloscopeView setNeedsDisplay:YES];
-		//CALLIMP(oscDisplayImp, oscilloscopeView, display);
-
-	SPInfoView* sidRegisterInfoView = infoViews[SIDREGISTER_CONTAINER_INDEX];
-	if (sidRegisterInfoView && ![sidRegisterInfoView isCollapsed])
-		[sidRegisterView setNeedsDisplay:YES];
-		//CALLIMP(sidRegisterDisplayImp, sidRegisterView, display);
+    SPInfoView *sidRegisterInfoView = infoViews[SIDREGISTER_CONTAINER_INDEX];
+    if (sidRegisterInfoView && !sidRegisterInfoView.isCollapsed && ownerWindow.player.isPlaying)
+        [sidRegisterView setNeedsDisplay:YES];
 }
 
 
@@ -93,6 +117,7 @@ static const float desiredContainerWidth = 415.0f;
 // ----------------------------------------------------------------------------
 {
 	ownerWindow = window;
+	[self refreshSIDChoices:nil];
 }
 
 

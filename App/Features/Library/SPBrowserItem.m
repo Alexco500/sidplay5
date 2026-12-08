@@ -3,7 +3,20 @@
 #import "SPCollectionUtilities.h"
 #import "SPPlaylist.h"
 #import "SPPlaylistItem.h"
+@import SIDPlayer;
 
+
+static SIDTuneDocument *loadTuneDocument(NSString *path)
+{
+    if (!path.length) return nil;
+    NSURL *url = [NSURL fileURLWithPath:path];
+    NSFileHandle *file = [NSFileHandle fileHandleForReadingFromURL:url error:NULL];
+    // Include the v5 song-length table and reject files above the parser's limit.
+    const NSUInteger readLimit = 65536 + 2 + 0x7c + 256 * 4 + 1;
+    NSData *data = [file readDataUpToLength:readLimit error:NULL];
+    [file closeFile];
+    return data ? [[SIDTuneDocument alloc] initWithData:data error:NULL] : nil;
+}
 
 @implementation SPBrowserItem
 // ----------------------------------------------------------------------------
@@ -41,66 +54,18 @@
 		}
 		else
 		{
-			FILE* fileHandle = fopen([thePath cStringUsingEncoding:[NSString defaultCStringEncoding]], "rb");
-			if (fileHandle == NULL)
-			{
-				title = @"* FILE NOT FOUND *";
-				author = @"UNKNOWN";
-				releaseInfo = @"UNKNOWN";
-				
-				defaultSubTune = 0;
-				subTuneCount = 0;
-				[self setPlayTimeInSeconds:0];
-				
-				fileDoesNotExist = YES;
-			}
-			else
-			{
-				static const int max_tunesize = 65536 + 0x7c;
-				static char filebuffer[max_tunesize];
-				size_t length = fread(filebuffer, 1, max_tunesize, fileHandle);
-				fclose(fileHandle);
-
-				if (filebuffer[0] != 'P' && filebuffer[0] != 'R')
-					return nil;
-
-				if ( filebuffer[1] != 'S' ||
-					 filebuffer[2] != 'I' ||
-					 filebuffer[3] != 'D' )
-				{
-					return nil;
-				}
-
-				subTuneCount = *(unsigned short*)(filebuffer + 0x0e);
-				defaultSubTune = *(unsigned short*)(filebuffer + 0x10);
-
-#if TARGET_RT_LITTLE_ENDIAN
-				subTuneCount = Endian16_Swap(subTuneCount);
-				defaultSubTune = Endian16_Swap(defaultSubTune);
-#endif		
-			
-				if (subtuneIndex != 0)
-					defaultSubTune = subtuneIndex;
-			
-				const int maxStringLength = 32;
-				char titleBuf[maxStringLength + 1];
-				memcpy(titleBuf, filebuffer + 0x16, maxStringLength);
-				titleBuf[maxStringLength] = 0;
-				title = [NSString stringWithCString:titleBuf encoding:NSISOLatin1StringEncoding];
-
-				char authorBuf[maxStringLength + 1];
-				memcpy(authorBuf, filebuffer + 0x36, maxStringLength);
-				authorBuf[maxStringLength] = 0;
-				author = [NSString stringWithCString:authorBuf encoding:NSISOLatin1StringEncoding];
-
-				char releasedBuf[maxStringLength + 1];
-				memcpy(releasedBuf, filebuffer + 0x56, maxStringLength);
-				releasedBuf[maxStringLength] = 0;
-				releaseInfo = [NSString stringWithCString:releasedBuf encoding:NSISOLatin1StringEncoding];
-				
-				int playtime = (int)[[SongLengthDatabase sharedInstance] getSongLengthFromBuffer:filebuffer withBufferLength: (int)length andSubtune:defaultSubTune];
-				[self setPlayTimeInSeconds:playtime];
-			}
+            SIDTuneDocument *document = loadTuneDocument(path);
+            if (document) {
+                [self loadMetadataFromDocument:document defaultSubtune:subtuneIndex];
+            } else if ([[NSFileManager defaultManager] isReadableFileAtPath:path]) {
+                return nil;
+            } else {
+                title = @"* FILE NOT FOUND *";
+                author = @"UNKNOWN";
+                releaseInfo = @"UNKNOWN";
+                [self setPlayTimeInSeconds:0];
+                fileDoesNotExist = YES;
+            }
 		}
 	}
 	
@@ -120,18 +85,34 @@
 		playlistIndex = 0;
 		loopCount = 0;
 
-		title = [item valueForAttribute:@"kMDItemTitle"];
-		author = [item valueForAttribute:@"kMDItemComposer"]; 
-		releaseInfo = [item valueForAttribute:@"org_sidmusic_Released"]; 
-		defaultSubTune = [[item valueForAttribute:@"org_sidmusic_DefaultSubtune"] integerValue]; 
-		subTuneCount = [[item valueForAttribute:@"org_sidmusic_SubtuneCount"] integerValue]; 
-		path = [item valueForAttribute:@"kMDItemPath"];
-		
-		int playtime = [[SongLengthDatabase sharedInstance] getSongLengthByPath:path andSubtune:defaultSubTune];
-		[self setPlayTimeInSeconds:playtime];
+        path = [item valueForAttribute:@"kMDItemPath"];
+        SIDTuneDocument *document = loadTuneDocument(path);
+        if (document) {
+            [self loadMetadataFromDocument:document defaultSubtune:0];
+        } else {
+            title = [item valueForAttribute:@"kMDItemTitle"];
+            author = [item valueForAttribute:@"kMDItemComposer"];
+            releaseInfo = [item valueForAttribute:@"org_sidmusic_Released"];
+            defaultSubTune = [[item valueForAttribute:@"org_sidmusic_DefaultSubtune"] integerValue];
+            subTuneCount = [[item valueForAttribute:@"org_sidmusic_SubtuneCount"] integerValue];
+            [self setPlayTimeInSeconds:0];
+        }
 	}
 	
 	return self;
+}
+
+
+- (void)loadMetadataFromDocument:(SIDTuneDocument *)document defaultSubtune:(NSInteger)subtune
+{
+    SIDTuneMetadata *metadata = document.metadata;
+    title = metadata.title;
+    author = metadata.author;
+    releaseInfo = metadata.releaseInfo;
+    subTuneCount = (unsigned short)metadata.subtuneCount;
+    defaultSubTune = (unsigned short)(subtune != 0 ? (NSUInteger)subtune : metadata.defaultSubtune);
+    int playtime = [[SongLengthDatabase sharedInstance] secondsForDocument:document subtune:defaultSubTune];
+    [self setPlayTimeInSeconds:playtime];
 }
 
 

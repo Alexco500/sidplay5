@@ -31,7 +31,7 @@ static NSString *SPPlaybackBackendName(SIDBackend backend)
     SIDTuneMetadata *_metadata;
     NSMutableData *_data;
     NSError *_lastError;
-    SidRegisterFrame _registerFrame;
+    std::vector<SPVoiceMix> _voiceMixes;
     std::vector<int16_t> _oversampled;
     NSUInteger _oversampling;
     int _tempo;
@@ -288,11 +288,53 @@ static NSString *SPPlaybackBackendName(SIDBackend backend)
         [_engine setPlaybackRate:100.0 / divisor error:NULL];
     }
 }
-- (void)setVoiceVolume:(float)volume forVoice:(int)voice
+- (NSUInteger)installedSIDCount
+{
+    @synchronized(self) { return _engine.installedSIDCount; }
+}
+
+- (uint16_t)sidAddressAtIndex:(NSUInteger)index
+{
+    @synchronized(self) { return [_metadata addressForSIDAtIndex:index]; }
+}
+
+- (NSData *)registersForSIDAtIndex:(NSUInteger)index
+{
+    @synchronized(self) { return [_engine registersForSIDAtIndex:index]; }
+}
+
+- (SPVoiceMix)voiceMixForSIDAtIndex:(NSUInteger)index
 {
     @synchronized(self) {
-        for (NSUInteger index = 0; index < _engine.installedSIDCount; ++index)
-            [_engine setVoice:voice muted:volume == 0 forSIDAtIndex:index];
+        return index < _voiceMixes.size() ? _voiceMixes[index] : SPVoiceMix{};
+    }
+}
+
+- (void)setVoiceMix:(SPVoiceMix)mix forSIDAtIndex:(NSUInteger)index
+{
+    @synchronized(self) {
+        if (index >= _engine.installedSIDCount) return;
+        if (index >= _voiceMixes.size()) {
+            _voiceMixes.resize(index + 1);
+        }
+        _voiceMixes[index] = mix;
+        for (NSUInteger voice = 0; voice < 3; ++voice) {
+            [_engine setVoice:voice muted:SPVoiceIsMuted(mix, voice) forSIDAtIndex:index];
+        }
+    }
+}
+
+- (float)volumeForVoice:(NSUInteger)voice forSIDAtIndex:(NSUInteger)index
+{
+    @synchronized(self) { return [_engine volumeForVoice:voice forSIDAtIndex:index]; }
+}
+
+- (void)setVoice:(NSUInteger)voice volume:(float)volume forSIDAtIndex:(NSUInteger)index
+{
+    @synchronized(self) {
+        if (index < _engine.installedSIDCount) {
+            [_engine setVoice:voice volume:volume forSIDAtIndex:index];
+        }
     }
 }
 
@@ -339,20 +381,5 @@ static NSString *SPPlaybackBackendName(SIDBackend backend)
                                         userInfo:@{NSLocalizedDescriptionKey: @"USB SID device disconnected."}];
         }
     }
-}
-- (SidRegisterFrame *)getCurrentSidRegisters
-{
-    @synchronized(self) {
-        NSData *registers = [_engine registersForSIDAtIndex:0];
-        memset(&_registerFrame, 0, sizeof(_registerFrame));
-        if (registers.length == sizeof(_registerFrame.mRegisters))
-            memcpy(_registerFrame.mRegisters, registers.bytes, registers.length);
-        _registerFrame.mTimeStamp = _engine.playbackTime * 1000000;
-        return &_registerFrame;
-    }
-}
-- (void)sidRegisterFrameHasChanged:(void *)instance inFrame:(SidRegisterFrame *)frame
-{
-    if (frame) _registerFrame = *frame;
 }
 @end

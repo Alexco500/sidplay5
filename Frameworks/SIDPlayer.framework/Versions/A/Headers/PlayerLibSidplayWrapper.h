@@ -131,6 +131,8 @@ typedef NS_ENUM(NSInteger, SIDCombinedWaveforms) {
 - (nullable instancetype)initWithData:(NSData *)data error:(NSError **)error;
 @property (nonatomic, readonly) SIDTuneMetadata *metadata;
 - (BOOL)selectSubtune:(NSUInteger)subtune error:(NSError **)error;
+/// Returns 0 if the file has no valid length for this subtune. Subtune zero uses the file's default.
+- (NSUInteger)embeddedSongLengthInMillisecondsForSubtune:(NSUInteger)subtune;
 - (nullable NSString *)md5UsingLegacyFormat:(BOOL)legacy;
 @end
 
@@ -225,9 +227,15 @@ typedef NS_ENUM(NSInteger, SIDCombinedWaveforms) {
                           error:(NSError **)error NS_SWIFT_NAME(render(into:frames:error:));
 
 /// SID indices are 0-based. Voices 0–2 are oscillators, voice 3 is volume-register digis.
-/// Muting and filter switches affect subsequent SID register writes.
+/// Software oscillator mutes silence the voice at its output and preserve its configured volume.
+/// Hardware and digi mutes affect subsequent SID register writes.
 - (BOOL)setVoice:(NSUInteger)voice muted:(BOOL)muted forSIDAtIndex:(NSUInteger)index;
+/// Filter switches affect subsequent SID register writes.
 - (BOOL)setFilterEnabled:(BOOL)enabled forSIDAtIndex:(NSUInteger)index;
+/// Software output only. Volume is a linear gain from 0 to 1 for voices 0–2 on the selected SID.
+- (BOOL)setVoice:(NSUInteger)voice volume:(float)volume forSIDAtIndex:(NSUInteger)index;
+/// Returns the configured software volume, or 0 if the indices are out of range.
+- (float)volumeForVoice:(NSUInteger)voice forSIDAtIndex:(NSUInteger)index;
 - (nullable NSData *)registersForSIDAtIndex:(NSUInteger)index; // 32-byte copy
 - (SIDChipModel)emulatedModelForSIDAtIndex:(NSUInteger)index;
 - (nullable NSString *)tuneMD5UsingLegacyFormat:(BOOL)legacy;

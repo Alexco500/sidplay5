@@ -191,7 +191,7 @@
 		logoView = nil;
 		logoVisible = YES;
 		
-		tuneInfo = nil;
+		tuneInfoLines = nil;
 	}
     return self;
 }
@@ -243,15 +243,20 @@
 // ----------------------------------------------------------------------------
 {
 	NSColor* color = [NSColor colorWithDeviceRed:0.298f green:0.298f blue:0.298f alpha:1.0f];
-	NSDictionary* boldAttrs = @{NSFontAttributeName: [NSFont boldSystemFontOfSize:11.0f], 
-																		 NSForegroundColorAttributeName: color};
-	NSDictionary* normalAttrs = @{NSFontAttributeName: [NSFont systemFontOfSize:10.0f],
-																		 NSForegroundColorAttributeName: color};
-	
-	tuneInfo = [[NSMutableAttributedString alloc] initWithString:title attributes:boldAttrs];
-	NSAttributedString* additionalTuneInfo = [[NSAttributedString alloc] initWithString:[NSString stringWithFormat:@"\n%@\n%@", author, releaseInfo] attributes:normalAttrs];
-	[tuneInfo appendAttributedString:additionalTuneInfo];
-	
+    NSMutableParagraphStyle *tuneStyle = [NSMutableParagraphStyle new];
+    tuneStyle.lineBreakMode = NSLineBreakByTruncatingTail;
+    NSDictionary *boldAttrs = @{NSFontAttributeName: [NSFont boldSystemFontOfSize:11.0],
+                                NSForegroundColorAttributeName: color,
+                                NSParagraphStyleAttributeName: tuneStyle};
+    NSDictionary *normalAttrs = @{NSFontAttributeName: [NSFont systemFontOfSize:10.0],
+                                  NSForegroundColorAttributeName: color,
+                                  NSParagraphStyleAttributeName: tuneStyle};
+    tuneInfoLines = @[
+        [[NSAttributedString alloc] initWithString:title ?: @"" attributes:boldAttrs],
+        [[NSAttributedString alloc] initWithString:author ?: @"" attributes:normalAttrs],
+        [[NSAttributedString alloc] initWithString:releaseInfo ?: @"" attributes:normalAttrs]
+    ];
+
 	NSMutableParagraphStyle* style = [[NSMutableParagraphStyle defaultParagraphStyle] mutableCopy];
 	style.alignment = NSTextAlignmentRight;
 	
@@ -414,6 +419,7 @@
 	float xpos = rect.origin.x + rect.size.width - 70.0f;
 	float ypos = floorf(rect.origin.y + 6.0f);
 	timeDisplayFrame = NSMakeRect(xpos, ypos, 4.0f * 13.0f + 11.0f, 19.0f);
+    CGFloat metadataRight = NSMinX(timeDisplayFrame) - (showRemainingTime ? 13.0 : 0.0);
 
 	if (showRemainingTime)
 	{
@@ -463,16 +469,6 @@
 	
 	const float rightDisplayWidth = 100.0f;
 	
-	// Draw the title/author/release info
-	NSRect tuneInfoFrame;
-	if (tuneInfo != nil)
-	{
-		tuneInfoFrame = NSInsetRect(rect, 8.0f, 3.0f);
-		tuneInfoFrame.size.width = rect.size.width - rightDisplayWidth;
-		
-		[tuneInfo drawInRect:tuneInfoFrame];
-	}
-	
 	// Draw the subtune information
 	if (subtuneInfo != nil)
 	{
@@ -483,16 +479,17 @@
 
 		subtuneInfoFrame = NSInsetRect(rect, 8.0f, 3.0f);
 		subtuneInfoFrame.size.width = rightDisplayWidth;
-		subtuneInfoFrame.origin.x = rect.size.width - rightDisplayWidth - 7.0f;
+		subtuneInfoFrame.origin.x = NSMaxX(rect) - rightDisplayWidth - 7.0f;
 		subtuneInfoFrame.origin.y -= 1.0f;
 		[subtuneInfo drawInRect:subtuneInfoFrame];
 		
 		NSRect subtuneBounds = [subtuneInfo boundingRectWithSize:subtuneInfoFrame.size options:0];
 		
-		xpos = rect.size.width - ceilf(NSWidth(subtuneBounds)) - 10.0f - leftWidth - rightWidth;
+		xpos = NSMaxX(rect) - ceilf(NSWidth(subtuneBounds)) - 10.0f - leftWidth - rightWidth;
 		ypos = floorf(rect.origin.y + 29.0f);
 
 		leftArrowFrame = NSMakeRect(xpos, ypos, leftWidth, leftHeight);
+        metadataRight = MIN(metadataRight, NSMinX(leftArrowFrame));
 		NSRect imageRect = NSMakeRect(0.0f, 0.0f, leftWidth, leftHeight);
 			
 		
@@ -516,6 +513,19 @@
         }
 		[rightArrowImage drawInRect:rightArrowFrame fromRect:imageRect operation:NSCompositingOperationSourceOver fraction:mouseDownInRightArrow ? 1.0f : 0.64f];
 	}
+
+    const CGFloat metadataLeft = NSMinX(rect) + 8.0;
+    const CGFloat metadataWidth = metadataRight - metadataLeft - 6.0;
+    if (metadataWidth <= 0.0) return;
+
+    const CGFloat lineHeight = 13.0;
+    NSRect lineFrame = NSMakeRect(metadataLeft, NSMaxY(rect) - 3.0 - lineHeight, metadataWidth, lineHeight);
+    for (NSAttributedString *line in tuneInfoLines) {
+        [line drawWithRect:lineFrame
+                  options:NSStringDrawingUsesLineFragmentOrigin | NSStringDrawingTruncatesLastVisibleLine
+                  context:nil];
+        lineFrame.origin.y -= lineHeight;
+    }
 }
 
 

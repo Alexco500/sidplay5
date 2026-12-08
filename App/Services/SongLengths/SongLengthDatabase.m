@@ -1,5 +1,6 @@
 #import "SongLengthDatabase.h"
 @import SIDPlayer;
+#import <dispatch/dispatch.h>
 #include <math.h>
 
 static SongLengthDatabase *sharedDatabase;
@@ -8,7 +9,13 @@ static SongLengthDatabase *sharedDatabase;
     SIDSongLengthDatabase *_database;
 }
 - (instancetype)init { return [super init]; }
-+ (SongLengthDatabase *)sharedInstance { return sharedDatabase; }
++ (SongLengthDatabase *)sharedInstance
+{
+    static SongLengthDatabase *embeddedOnly;
+    static dispatch_once_t onceToken;
+    dispatch_once(&onceToken, ^{ embeddedOnly = [SongLengthDatabase new]; });
+    return sharedDatabase ?: embeddedOnly;
+}
 + (void)setSharedInstance:(SongLengthDatabase *)database { sharedDatabase = database; }
 
 - (instancetype)initWithRootPath:(NSString *)rootPath
@@ -34,8 +41,11 @@ static SongLengthDatabase *sharedDatabase;
 
 - (int)secondsForDocument:(SIDTuneDocument *)document subtune:(int)subtune
 {
-    if (!document || subtune < 0 || !_database) return 0;
-    NSInteger milliseconds = [_database lengthInMillisecondsForDocument:document subtune:subtune error:NULL];
+    if (!document || subtune < 0) return 0;
+    NSInteger milliseconds = [document embeddedSongLengthInMillisecondsForSubtune:subtune];
+    if (milliseconds == 0) {
+        milliseconds = [_database lengthInMillisecondsForDocument:document subtune:subtune error:NULL];
+    }
     return milliseconds > 0 ? MAX(1, (int)lround(milliseconds / 1000.0)) : 0;
 }
 - (int)getSongLengthByPath:(NSString *)path andSubtune:(int)subtune

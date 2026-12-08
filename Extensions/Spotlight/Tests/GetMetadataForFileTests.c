@@ -7,15 +7,20 @@
 
 Boolean GetMetadataForFile(void *, CFMutableDictionaryRef, CFStringRef, CFStringRef);
 
-static int checkPath(const char *filename, Boolean expectedResult)
+static int checkPath(const char *filename, Boolean expectedResult,
+                     CFStringRef expectedTitle, CFStringRef expectedAuthor, CFStringRef expectedRelease)
 {
     CFStringRef path = filename == NULL ? NULL : CFStringCreateWithFileSystemRepresentation(NULL, filename);
     CFMutableDictionaryRef attributes = CFDictionaryCreateMutable(NULL, 0,
         &kCFTypeDictionaryKeyCallBacks, &kCFTypeDictionaryValueCallBacks);
     Boolean result = GetMetadataForFile(NULL, attributes, NULL, path);
     CFStringRef title = CFDictionaryGetValue(attributes, kMDItemTitle);
-    int passed = result == expectedResult &&
-        (!expectedResult || (title != NULL && CFStringCompare(title, CFSTR("Test SID"), 0) == kCFCompareEqualTo));
+    CFStringRef author = CFDictionaryGetValue(attributes, kMDItemComposer);
+    CFStringRef release = CFDictionaryGetValue(attributes, CFSTR("org_sidmusic_Released"));
+    int passed = result == expectedResult && (!expectedResult ||
+        (title != NULL && CFEqual(title, expectedTitle) &&
+         author != NULL && CFEqual(author, expectedAuthor) &&
+         release != NULL && CFEqual(release, expectedRelease)));
 
     if (!passed) {
         fprintf(stderr, "Unexpected importer result for %s\n", filename == NULL ? "NULL" : filename);
@@ -27,11 +32,21 @@ static int checkPath(const char *filename, Boolean expectedResult)
     return passed;
 }
 
-static int writeTune(const char *filename)
+static int writeTune(const char *filename, Boolean version5)
 {
     unsigned char header[0x7c] = {0};
     memcpy(header, "PSID", 4);
-    memcpy(header + 0x16, "Test SID", 8);
+    header[5] = version5 ? 5 : 2;
+    if (version5) {
+        const char metadata[] = "Pinball Fantasies - Billion Dollar Gameshow\0\0"
+                                "Benjamin Dibbert (Nordischsound)\0"
+                                "2022 Hokuto Force";
+        memcpy(header + 0x16, metadata, sizeof(metadata));
+    } else {
+        memcpy(header + 0x16, "Test SID", 8);
+        memcpy(header + 0x36, "Test Author", 11);
+        memcpy(header + 0x56, "Test Release", 12);
+    }
     FILE *file = fopen(filename, "wb");
     if (file == NULL) {
         return 0;
@@ -52,13 +67,12 @@ int main(void)
     snprintf(asciiPath, sizeof(asciiPath), "%s/ASCII.sid", directory);
     snprintf(unicodePath, sizeof(unicodePath), "%s/Música-🎵.sid", directory);
 
-    int passed = writeTune(asciiPath) && writeTune(unicodePath);
-    if (passed) {
-        passed = checkPath(asciiPath, TRUE) &&
-            checkPath(unicodePath, TRUE) &&
-            checkPath(NULL, FALSE) &&
-            checkPath("", FALSE);
-    }
+    const int passed = writeTune(asciiPath, FALSE) && writeTune(unicodePath, TRUE) &&
+        checkPath(asciiPath, TRUE, CFSTR("Test SID"), CFSTR("Test Author"), CFSTR("Test Release")) &&
+        checkPath(unicodePath, TRUE, CFSTR("Pinball Fantasies - Billion Dollar Gameshow"),
+                  CFSTR("Benjamin Dibbert (Nordischsound)"), CFSTR("2022 Hokuto Force")) &&
+        checkPath(NULL, FALSE, NULL, NULL, NULL) &&
+        checkPath("", FALSE, NULL, NULL, NULL);
 
     unlink(asciiPath);
     unlink(unicodePath);

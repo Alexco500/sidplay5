@@ -47,10 +47,10 @@ Each session owns its player. Preview and export sessions use software output. T
 can automatically select Pico, SIDBlaster, or reSIDfp. The `SPPlaybackBackend` preference selects
 0 for automatic selection, 1 for reSIDfp, 2 for reSID, 3 for SIDBlaster, and 4 for Pico.
 
-Metadata and MD5 calculation use the framework's `SIDTuneDocument`.
-`SongLengthDatabase` delegates HVSC song lengths to `SIDSongLengthDatabase`, with support for
-`Songlengths.md5` and legacy `Songlengths.txt`. The framework retains millisecond precision.
-The existing app interface rounds positive durations to seconds.
+Metadata, MD5 calculation, and embedded PSID/RSID v5 song lengths use the framework's
+`SIDTuneDocument`. The app uses the embedded duration when present and falls back to HVSC
+`Songlengths.md5` or legacy `Songlengths.txt` through `SIDSongLengthDatabase`. The framework
+retains millisecond precision. The app rounds positive durations to seconds.
 
 The STIL browser uses `SIDSTILDatabase`, backed by libsidplayfp STILView. Its background full-text
 index uses entries returned by STILView. The framework also exposes directory comments and

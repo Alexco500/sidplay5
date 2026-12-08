@@ -4,276 +4,110 @@
 #import "SPPlaybackSession.h"
 #import "SPPreferencesController.h"
 
+@interface SPMixerView ()
+@property (nonatomic, weak) IBOutlet NSTextField *voice1Label;
+@property (nonatomic, weak) IBOutlet NSTextField *voice2Label;
+@property (nonatomic, weak) IBOutlet NSTextField *voice3Label;
+@property (nonatomic, weak) IBOutlet NSSlider *voice1Slider;
+@property (nonatomic, weak) IBOutlet NSSlider *voice2Slider;
+@property (nonatomic, weak) IBOutlet NSSlider *voice3Slider;
+@property (nonatomic, weak) IBOutlet NSButton *voice1Mute;
+@property (nonatomic, weak) IBOutlet NSButton *voice2Mute;
+@property (nonatomic, weak) IBOutlet NSButton *voice3Mute;
+@property (nonatomic, weak) IBOutlet NSButton *voice1Solo;
+@property (nonatomic, weak) IBOutlet NSButton *voice2Solo;
+@property (nonatomic, weak) IBOutlet NSButton *voice3Solo;
+@end
 
-@implementation SPMixerView
-
-// ----------------------------------------------------------------------------
-- (void) awakeFromNib
-// ----------------------------------------------------------------------------
-{
-	[super awakeFromNib];
-
-	index = MIXER_CONTAINER_INDEX;
-	height = 120.0f;
-	[self setCollapsed:gPreferences.mMixerCollapsed];
-
-	[self containerBackgroundChanged:nil];
-	
-	for (int i = 0; i < 3; i++)
-	{
-		voiceMuted[i] = NO;
-		voiceSoloed[i] = NO;
-		currentVolumes[i] = 1.0f;
-		preMuteVolumes[i] = 1.0f;
-	}
-
-	voiceSliders[0] = voice1Slider;
-	voiceSliders[1] = voice2Slider;
-	voiceSliders[2] = voice3Slider;
-
-	player = NULL;
-
-	[container addInfoView:self atIndex:index];
+@implementation SPMixerView {
+    NSArray<NSButton *> *_muteButtons;
+    NSArray<NSButton *> *_soloButtons;
+    NSArray<NSSlider *> *_voiceSliders;
 }
 
-
-// ----------------------------------------------------------------------------
-- (void) containerBackgroundChanged:(NSNotification *)aNotification
-// ----------------------------------------------------------------------------
+- (void)awakeFromNib
 {
-	[super containerBackgroundChanged:aNotification];
+    [super awakeFromNib];
 
-	if ([container hasDarkBackground])
-	{
-		voice1Label.textColor = [NSColor whiteColor];
-		voice2Label.textColor = [NSColor whiteColor];
-		voice3Label.textColor = [NSColor whiteColor];
-	}
-	else
-	{
-		voice1Label.textColor = [NSColor blackColor];
-		voice2Label.textColor = [NSColor blackColor];
-		voice3Label.textColor = [NSColor blackColor];
-	}
+    index = MIXER_CONTAINER_INDEX;
+    height = 120.0f;
+    [self setCollapsed:gPreferences.mMixerCollapsed];
+
+    _muteButtons = @[self.voice1Mute, self.voice2Mute, self.voice3Mute];
+    _soloButtons = @[self.voice1Solo, self.voice2Solo, self.voice3Solo];
+    _voiceSliders = @[self.voice1Slider, self.voice2Slider, self.voice3Slider];
+    for (NSUInteger voice = 0; voice < _muteButtons.count; ++voice) {
+        _muteButtons[voice].tag = voice;
+        _soloButtons[voice].tag = voice;
+        _voiceSliders[voice].tag = voice;
+        [_muteButtons[voice] setButtonType:NSButtonTypePushOnPushOff];
+        [_soloButtons[voice] setButtonType:NSButtonTypePushOnPushOff];
+        _muteButtons[voice].bezelStyle = NSBezelStyleAccessoryBar;
+        _soloButtons[voice].bezelStyle = NSBezelStyleAccessoryBar;
+        [_voiceSliders[voice] setAccessibilityLabel:[NSString stringWithFormat:@"Voice %lu volume", (unsigned long)(voice + 1)]];
+        [_muteButtons[voice] setAccessibilityLabel:[NSString stringWithFormat:@"Mute voice %lu", (unsigned long)(voice + 1)]];
+        [_soloButtons[voice] setAccessibilityLabel:[NSString stringWithFormat:@"Solo voice %lu", (unsigned long)(voice + 1)]];
+    }
+    [self refreshVoiceControls];
+    [container addInfoView:self atIndex:index];
 }
 
-
-// ----------------------------------------------------------------------------
-- (IBAction) changeVoice1Volume:(id)sender
-// ----------------------------------------------------------------------------
+- (void)containerBackgroundChanged:(NSNotification *)notification
 {
-	currentVolumes[0] = [sender floatValue];
-	[self setVoice:0 toVolume:currentVolumes[0]];
+    [super containerBackgroundChanged:notification];
+    NSColor *color = container.hasDarkBackground ? NSColor.whiteColor : NSColor.blackColor;
+    self.voice1Label.textColor = color;
+    self.voice2Label.textColor = color;
+    self.voice3Label.textColor = color;
 }
 
-
-// ----------------------------------------------------------------------------
-- (IBAction) changeVoice2Volume:(id)sender
-// ----------------------------------------------------------------------------
+- (void)refreshVoiceControls
 {
-	currentVolumes[1] = [sender floatValue];
-	[self setVoice:1 toVolume:currentVolumes[1]];
+    SPPlaybackSession *player = container.ownerWindow.player;
+    const NSUInteger chip = container.selectedSIDIndex;
+    const BOOL enabled = chip < player.installedSIDCount;
+    const BOOL hardwareOutput = player.isUsbDeviceActive;
+    const SPVoiceMix mix = enabled ? [player voiceMixForSIDAtIndex:chip] : (SPVoiceMix){0};
+    for (NSUInteger voice = 0; voice < _muteButtons.count; ++voice) {
+        const NSUInteger bit = 1u << voice;
+        const BOOL muted = (mix.muted & bit) != 0;
+        const BOOL soloed = (mix.solo & bit) != 0;
+        const BOOL silenced = SPVoiceIsMuted(mix, voice);
+        _muteButtons[voice].enabled = enabled;
+        _soloButtons[voice].enabled = enabled;
+        _muteButtons[voice].state = muted ? NSControlStateValueOn : NSControlStateValueOff;
+        _soloButtons[voice].state = soloed ? NSControlStateValueOn : NSControlStateValueOff;
+        _muteButtons[voice].bezelColor = muted ? NSColor.controlAccentColor : nil;
+        _soloButtons[voice].bezelColor = soloed ? NSColor.controlAccentColor : nil;
+        _voiceSliders[voice].enabled = enabled && !hardwareOutput && !silenced;
+        _voiceSliders[voice].toolTip = hardwareOutput ? @"Voice volume is available with software playback." : nil;
+        _voiceSliders[voice].floatValue = silenced ? 0.f : [player volumeForVoice:voice forSIDAtIndex:chip];
+    }
 }
 
-
-// ----------------------------------------------------------------------------
-- (IBAction) changeVoice3Volume:(id)sender
-// ----------------------------------------------------------------------------
+- (IBAction)changeVoiceVolume:(NSSlider *)sender
 {
-	currentVolumes[2] = [sender floatValue];
-	[self setVoice:2 toVolume:currentVolumes[2]];
+    [container.ownerWindow.player setVoice:sender.tag volume:sender.floatValue forSIDAtIndex:container.selectedSIDIndex];
 }
 
-
-// ----------------------------------------------------------------------------
-- (IBAction) clickVoice1Mute:(id)sender
-// ----------------------------------------------------------------------------
+- (IBAction)toggleMute:(NSButton *)sender
 {
-	[self toggleMute:0];
+    SPPlaybackSession *player = container.ownerWindow.player;
+    const NSUInteger chip = container.selectedSIDIndex;
+    SPVoiceMix mix = [player voiceMixForSIDAtIndex:chip];
+    mix.muted ^= 1u << sender.tag;
+    [player setVoiceMix:mix forSIDAtIndex:chip];
+    [self refreshVoiceControls];
 }
 
-
-// ----------------------------------------------------------------------------
-- (IBAction) clickVoice2Mute:(id)sender
-// ----------------------------------------------------------------------------
+- (IBAction)toggleSolo:(NSButton *)sender
 {
-	[self toggleMute:1];
+    SPPlaybackSession *player = container.ownerWindow.player;
+    const NSUInteger chip = container.selectedSIDIndex;
+    SPVoiceMix mix = [player voiceMixForSIDAtIndex:chip];
+    const NSUInteger bit = 1u << sender.tag;
+    mix.solo = mix.solo == bit ? 0 : bit;
+    [player setVoiceMix:mix forSIDAtIndex:chip];
+    [self refreshVoiceControls];
 }
-
-
-// ----------------------------------------------------------------------------
-- (IBAction) clickVoice3Mute:(id)sender
-// ----------------------------------------------------------------------------
-{
-	[self toggleMute:2];
-}
-
-
-// ----------------------------------------------------------------------------
-- (IBAction) clickVoice1Solo:(id)sender
-// ----------------------------------------------------------------------------
-{
-	[self toggleSolo:0];
-}
-
-
-// ----------------------------------------------------------------------------
-- (IBAction) clickVoice2Solo:(id)sender
-// ----------------------------------------------------------------------------
-{
-	[self toggleSolo:1];
-}
-
-
-// ----------------------------------------------------------------------------
-- (IBAction) clickVoice3Solo:(id)sender
-// ----------------------------------------------------------------------------
-{
-	[self toggleSolo:2];
-}
-
-
-// ----------------------------------------------------------------------------
-- (void) setVoice:(int)voice toVolume:(float)volume
-// ----------------------------------------------------------------------------
-{
-	if (!player)
-		player = (SPPlaybackSession*) [[container ownerWindow] player];
-
-	if (player)
-        [player setVoiceVolume:volume forVoice:voice];
-}
-
-
-// ----------------------------------------------------------------------------
-- (void) toggleMute:(int)voice
-// ----------------------------------------------------------------------------
-{
-	if (voiceMuted[voice])
-	{
-		voiceMuted[voice] = false;
-		[self setVoice:voice toVolume:preMuteVolumes[voice]];
-		//removed, volume per voice is not supported
-        //[voiceSliders[voice] setEnabled:YES];
-		voiceSliders[voice].floatValue = preMuteVolumes[voice];
-	} 
-	else
-	{
-		voiceMuted[voice] = true;
-		preMuteVolumes[voice] = currentVolumes[voice];
-		[self setVoice:voice toVolume:0.0f];
-		[voiceSliders[voice] setEnabled:NO];
-		voiceSliders[voice].floatValue = 0.0f;
-	}
-}
-
-
-// ----------------------------------------------------------------------------
-- (void) toggleSolo:(int)voice
-// ----------------------------------------------------------------------------
-{
-	voiceSoloed[voice] = !voiceSoloed[voice];
-	
-	switch ( voice )
-	{
-		case 0:
-			if (voiceSoloed[voice])
-			{
-				if (voiceSoloed[1]) [self toggleSolo:1];
-				if (voiceSoloed[2])	[self toggleSolo:2];
-
-				voice1Mute.state = NSOffState;
-				voice2Mute.state = NSOnState;
-				voice3Mute.state = NSOnState;
-				voice1Solo.state = NSOnState;
-				voice2Solo.state = NSOffState;
-				voice3Solo.state = NSOffState;
-
-				if (voiceMuted[0]) [self toggleMute:0];
-				if (!voiceMuted[1]) [self toggleMute:1];
-				if (!voiceMuted[2]) [self toggleMute:2];
-			} 
-			else
-			{
-				voice1Mute.state = NSOffState;
-				voice2Mute.state = NSOffState;
-				voice3Mute.state = NSOffState;
-				voice1Solo.state = NSOffState;
-				voice2Solo.state = NSOffState;
-				voice3Solo.state = NSOffState;
-
-				if (voiceMuted[0]) [self toggleMute:0];
-				if (voiceMuted[1]) [self toggleMute:1];
-				if (voiceMuted[2]) [self toggleMute:2];
-			}
-			break;
-
-		case 1:
-			if (voiceSoloed[voice])
-			{
-				if (voiceSoloed[0]) [self toggleSolo:0];
-				if (voiceSoloed[2])	[self toggleSolo:2];
-
-				voice1Mute.state = NSOnState;
-				voice2Mute.state = NSOffState;
-				voice3Mute.state = NSOnState;
-				voice1Solo.state = NSOffState;
-				voice2Solo.state = NSOnState;
-				voice3Solo.state = NSOffState;
-
-				if (!voiceMuted[0]) [self toggleMute:0];
-				if (voiceMuted[1]) [self toggleMute:1];
-				if (!voiceMuted[2]) [self toggleMute:2];
-			} 
-			else
-			{
-				voice1Mute.state = NSOffState;
-				voice2Mute.state = NSOffState;
-				voice3Mute.state = NSOffState;
-				voice1Solo.state = NSOffState;
-				voice2Solo.state = NSOffState;
-				voice3Solo.state = NSOffState;
-
-				if (voiceMuted[0]) [self toggleMute:0];
-				if (voiceMuted[1]) [self toggleMute:1];
-				if (voiceMuted[2]) [self toggleMute:2];
-			}
-			break;
-
-		case 2:
-			if (voiceSoloed[voice])
-			{
-				if (voiceSoloed[0]) [self toggleSolo:0];
-				if (voiceSoloed[1])	[self toggleSolo:1];
-
-				voice1Mute.state = NSOnState;
-				voice2Mute.state = NSOnState;
-				voice3Mute.state = NSOffState;
-				voice1Solo.state = NSOffState;
-				voice2Solo.state = NSOffState;
-				voice3Solo.state = NSOnState;
-
-				if (!voiceMuted[0]) [self toggleMute:0];
-				if (!voiceMuted[1]) [self toggleMute:1];
-				if (voiceMuted[2]) [self toggleMute:2];
-			} 
-			else
-			{
-				voice1Mute.state = NSOffState;
-				voice2Mute.state = NSOffState;
-				voice3Mute.state = NSOffState;
-				voice1Solo.state = NSOffState;
-				voice2Solo.state = NSOffState;
-				voice3Solo.state = NSOffState;
-
-				if (voiceMuted[0]) [self toggleMute:0];
-				if (voiceMuted[1]) [self toggleMute:1];
-				if (voiceMuted[2]) [self toggleMute:2];
-			}
-			break;
-	}
-}
-
-
-
 @end

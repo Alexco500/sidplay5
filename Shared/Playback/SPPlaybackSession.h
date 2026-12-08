@@ -20,7 +20,17 @@
 #define USBSIB_PICO_PRODUCT_ID     0x4011
 
 
-typedef int_fast64_t event_clock_t;
+typedef struct {
+    NSUInteger muted;
+    NSUInteger solo;
+} SPVoiceMix;
+
+static inline BOOL SPVoiceIsMuted(SPVoiceMix mix, NSUInteger voice)
+{
+    const NSUInteger bit = 1u << voice;
+    return (mix.muted & bit) != 0 || (mix.solo != 0 && (mix.solo & bit) == 0);
+}
+
 @class PlayerUsbWorker;
 @class USBDeviceWatcher;
 
@@ -33,15 +43,6 @@ enum SIDmodelsGUI
     M_8580
 };
 
-#define SID_REGISTER_COUNT 0x19
-struct SidRegisterFrame
-{
-    /*
-     SidRegisterFrame() : mTimeStamp(0) { for (int i = 0; i < SID_REGISTER_COUNT; i++) mRegisters[i] = 0; }
-     */
-    uint8_t mRegisters[32];  //sidplayfp uses 32, not 25
-    event_clock_t mTimeStamp;
-};
 #define sDefault8580PointCount 31
 #define TUNE_BUFFER_SIZE  (65536 + 2 + 0x7c)
 
@@ -77,7 +78,13 @@ struct SidRegisterFrame
 - (void) fillBuffer:(void*) buffer withLen: (int) len;
 - (int) getTempo;       //    { return mCurrentTempo; }
 - (void) setTempo:(int)tempo;
-- (void) setVoiceVolume:(float)volume forVoice:(int) voice;
+@property (nonatomic, readonly) NSUInteger installedSIDCount;
+- (uint16_t)sidAddressAtIndex:(NSUInteger)index;
+- (nullable NSData *)registersForSIDAtIndex:(NSUInteger)index;
+- (SPVoiceMix)voiceMixForSIDAtIndex:(NSUInteger)index;
+- (void)setVoiceMix:(SPVoiceMix)mix forSIDAtIndex:(NSUInteger)index;
+- (float)volumeForVoice:(NSUInteger)voice forSIDAtIndex:(NSUInteger)index;
+- (void)setVoice:(NSUInteger)voice volume:(float)volume forSIDAtIndex:(NSUInteger)index;
 
 //    sid_filter_t*            getFilterSettings()                                    { return &mFilterSettings; }
 //    void                    setFilterSettings(sid_filter_t* filterSettings);
@@ -112,8 +119,6 @@ struct SidRegisterFrame
 - (void)reconnectVendorId:(uint16_t)vid productId:(uint16_t)pid;
 - (void)disconnectVendorId:(uint16_t)vid productId:(uint16_t)pid;
 
-- (struct SidRegisterFrame*) getCurrentSidRegisters;
-- (void) sidRegisterFrameHasChanged:(void*) inInstance inFrame:(struct SidRegisterFrame *) inRegisterFrame;
 @end
 
 NS_ASSUME_NONNULL_END

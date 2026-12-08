@@ -52,7 +52,7 @@
 	NSInteger currentSubtuneDigits[2];
 	NSInteger subtuneCountDigits[2];
 	
-	NSMutableAttributedString* tuneInfo;
+	NSArray<NSAttributedString *> *tuneInfoLines;
 	NSMutableAttributedString* subtuneInfo;
 
 	SPQCView* logoView;

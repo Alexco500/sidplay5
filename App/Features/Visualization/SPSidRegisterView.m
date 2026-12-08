@@ -72,24 +72,17 @@ static const char* sLookUpNoteStringForFrequency(unsigned short frequency)
 
 
 // ----------------------------------------------------------------------------
-- (instancetype)initWithFrame:(NSRect)frame
-// ----------------------------------------------------------------------------
-{
-    self = [super initWithFrame:frame];
-    if (self)
-	{
-		player = NULL;
-		registers = NULL;
-	}
-    return self;
-}
-
-
-// ----------------------------------------------------------------------------
 - (void)drawRect:(NSRect)rect
 // ----------------------------------------------------------------------------
 {
     [super drawRect:rect];
+
+    SPInfoContainerView *container = self.enclosingScrollView.documentView;
+    SPPlaybackSession *player = container.ownerWindow.player;
+    NSData *data = [player registersForSIDAtIndex:container.selectedSIDIndex];
+    if (data.length != 32) return;
+    const uint8_t *registers = data.bytes;
+    const NSRect bounds = self.bounds;
     
 	const float rowHeight = 13.0f;
 	const float rowCount = 8;
@@ -130,24 +123,12 @@ static const char* sLookUpNoteStringForFrequency(unsigned short frequency)
 	CGContextSetTextMatrix(context, CGAffineTransformMakeScale(1.0f, 1.0f));
 	CGContextSetTextDrawingMode(context, kCGTextFill);
 
-	if (player == NULL)
-	{
-		SPInfoContainerView* container = self.enclosingScrollView.documentView;
-		player = (SPPlaybackSession*) [[container ownerWindow] player];
-	}
-	struct SidRegisterFrame* registerFrame;
-	if (player == NULL)
-        return; // FIXME: better error handling
-    
-    registerFrame = [player getCurrentSidRegisters];
+    for (int i = 0; i < 3; ++i)
+        [self drawVoice:i registers:registers atHorizontalPosition:bounds.origin.x + columnWidth * i + 3.0f
+                                      andVerticalPosition:NSMaxY(bounds) - 10.0f];
 
-	registers = registerFrame->mRegisters;
-	
-	for (int i = 0; i < 3; i++)
-		[self drawVoice:i intoContext:context atHorizontalPosition:rect.origin.x + columnWidth * i + 3.0f andVerticalPosition:rect.origin.y + rect.size.height - 10.0f];
-		
-	float xpos = rect.origin.x + 3.0f;
-	float ypos = rect.origin.y + rect.size.height - 5.0f * rowHeight - 10.0f;
+    float xpos = bounds.origin.x + 3.0f;
+    float ypos = NSMaxY(bounds) - 5.0f * rowHeight - 10.0f;
 	char stringBuffer[256];
 	
 	unsigned short filterCutoff = (registers[0x15] + (registers[0x16] << 8)) >> 5;
@@ -227,7 +208,7 @@ static const char* sLookUpNoteStringForFrequency(unsigned short frequency)
 
 
 // ----------------------------------------------------------------------------
-- (void) drawVoice:(int)voice intoContext:(CGContextRef)context atHorizontalPosition:(float)xpos andVerticalPosition:(float)ypos
+- (void) drawVoice:(int)voice registers:(const uint8_t *)registers atHorizontalPosition:(float)xpos andVerticalPosition:(float)ypos
 // ----------------------------------------------------------------------------
 {
 	const float rowHeight = 13.0f;

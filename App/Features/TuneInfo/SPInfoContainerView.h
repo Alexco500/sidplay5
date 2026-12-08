@@ -37,9 +37,13 @@ enum
 
 	IBOutlet NSView* oscilloscopeView;
 	IBOutlet NSView* sidRegisterView;
+	IBOutlet NSPopUpButton *registerSIDSelector;
+	IBOutlet NSPopUpButton *mixerSIDSelector;
 }
 
 - (void) updateAnimatedViews;
+- (IBAction)changeSelectedSID:(NSPopUpButton *)sender;
+@property (nonatomic, readonly) NSUInteger selectedSIDIndex;
 
 - (void) addInfoView:(SPInfoView*)view atIndex:(NSInteger)index;
 - (void) positionSubviewsWithAnimation:(BOOL)animate;

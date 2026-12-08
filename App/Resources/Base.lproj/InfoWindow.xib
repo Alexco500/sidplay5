@@ -295,6 +295,17 @@
                                             <rect key="frame" x="0.0" y="444" width="420" height="133"/>
                                             <autoresizingMask key="autoresizingMask" flexibleMinX="YES" widthSizable="YES" flexibleMaxX="YES"/>
                                             <subviews>
+                                                <popUpButton verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="register-sid-popup">
+                                                    <rect key="frame" x="245" y="113" width="154" height="18"/>
+                                                    <autoresizingMask key="autoresizingMask" flexibleMinX="YES" flexibleMinY="YES"/>
+                                                    <popUpButtonCell key="cell" type="push" title="No SID" bezelStyle="rounded" alignment="left" controlSize="mini" lineBreakMode="truncatingTail" borderStyle="borderAndBezel" selectable="YES" inset="2" id="register-sid-cell">
+                                                        <font key="font" metaFont="miniSystem"/>
+                                                        <menu key="menu" title="Register SID" autoenablesItems="NO" id="register-sid-menu"/>
+                                                    </popUpButtonCell>
+                                                    <connections>
+                                                        <action selector="changeSelectedSID:" target="380" id="register-sid-action"/>
+                                                    </connections>
+                                                </popUpButton>
                                                 <textField focusRingType="none" verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="429">
                                                     <rect key="frame" x="20" y="116" width="68" height="11"/>
                                                     <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
@@ -329,6 +340,17 @@
                                             <rect key="frame" x="0.0" y="306" width="420" height="138"/>
                                             <autoresizingMask key="autoresizingMask" flexibleMinX="YES" widthSizable="YES" flexibleMaxX="YES"/>
                                             <subviews>
+                                                <popUpButton verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="mixer-sid-popup">
+                                                    <rect key="frame" x="245" y="118" width="154" height="18"/>
+                                                    <autoresizingMask key="autoresizingMask" flexibleMinX="YES" flexibleMinY="YES"/>
+                                                    <popUpButtonCell key="cell" type="push" title="No SID" bezelStyle="rounded" alignment="left" controlSize="mini" lineBreakMode="truncatingTail" borderStyle="borderAndBezel" selectable="YES" inset="2" id="mixer-sid-cell">
+                                                        <font key="font" metaFont="miniSystem"/>
+                                                        <menu key="menu" title="Mixer SID" autoenablesItems="NO" id="mixer-sid-menu"/>
+                                                    </popUpButtonCell>
+                                                    <connections>
+                                                        <action selector="changeSelectedSID:" target="380" id="mixer-sid-action"/>
+                                                    </connections>
+                                                </popUpButton>
                                                 <button verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="667">
                                                     <rect key="frame" x="346" y="31" width="34" height="20"/>
                                                     <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
@@ -337,7 +359,7 @@
                                                         <font key="font" metaFont="miniSystem"/>
                                                     </buttonCell>
                                                     <connections>
-                                                        <action selector="clickVoice3Solo:" target="386" id="690"/>
+                                                        <action selector="toggleSolo:" target="386" id="690"/>
                                                     </connections>
                                                 </button>
                                                 <button verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="666">
@@ -348,7 +370,7 @@
                                                         <font key="font" metaFont="miniSystem"/>
                                                     </buttonCell>
                                                     <connections>
-                                                        <action selector="clickVoice3Mute:" target="386" id="689"/>
+                                                        <action selector="toggleMute:" target="386" id="689"/>
                                                     </connections>
                                                 </button>
                                                 <button verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="663">
@@ -359,7 +381,7 @@
                                                         <font key="font" metaFont="miniSystem"/>
                                                     </buttonCell>
                                                     <connections>
-                                                        <action selector="clickVoice2Solo:" target="386" id="688"/>
+                                                        <action selector="toggleSolo:" target="386" id="688"/>
                                                     </connections>
                                                 </button>
                                                 <button verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="662">
@@ -370,7 +392,7 @@
                                                         <font key="font" metaFont="miniSystem"/>
                                                     </buttonCell>
                                                     <connections>
-                                                        <action selector="clickVoice2Mute:" target="386" id="687"/>
+                                                        <action selector="toggleMute:" target="386" id="687"/>
                                                     </connections>
                                                 </button>
                                                 <button verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="660">
@@ -381,7 +403,7 @@
                                                         <font key="font" metaFont="miniSystem"/>
                                                     </buttonCell>
                                                     <connections>
-                                                        <action selector="clickVoice1Solo:" target="386" id="686"/>
+                                                        <action selector="toggleSolo:" target="386" id="686"/>
                                                     </connections>
                                                 </button>
                                                 <textField focusRingType="none" verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="404">
@@ -401,29 +423,9 @@
                                                         <font key="font" metaFont="miniSystem"/>
                                                     </buttonCell>
                                                     <connections>
-                                                        <action selector="clickVoice1Mute:" target="386" id="685"/>
+                                                        <action selector="toggleMute:" target="386" id="685"/>
                                                     </connections>
                                                 </button>
-                                                <slider verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="406">
-                                                    <rect key="frame" x="77" y="30" width="211" height="20"/>
-                                                    <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
-                                                    <sliderCell key="cell" controlSize="small" continuous="YES" enabled="NO" state="on" alignment="left" maxValue="1" doubleValue="1" tickMarkPosition="below" numberOfTickMarks="5" sliderType="linear" id="419">
-                                                        <font key="font" metaFont="smallSystem"/>
-                                                    </sliderCell>
-                                                    <connections>
-                                                        <action selector="changeVoice3Volume:" target="386" id="676"/>
-                                                    </connections>
-                                                </slider>
-                                                <slider verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="407">
-                                                    <rect key="frame" x="77" y="90" width="211" height="20"/>
-                                                    <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
-                                                    <sliderCell key="cell" controlSize="small" continuous="YES" enabled="NO" state="on" alignment="left" maxValue="1" doubleValue="1" tickMarkPosition="below" numberOfTickMarks="5" sliderType="linear" id="418">
-                                                        <font key="font" metaFont="smallSystem"/>
-                                                    </sliderCell>
-                                                    <connections>
-                                                        <action selector="changeVoice1Volume:" target="386" id="677"/>
-                                                    </connections>
-                                                </slider>
                                                 <textField focusRingType="none" verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="408">
                                                     <rect key="frame" x="32" y="66" width="37" height="11"/>
                                                     <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
@@ -442,16 +444,6 @@
                                                         <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
                                                     </textFieldCell>
                                                 </textField>
-                                                <slider verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="410">
-                                                    <rect key="frame" x="77" y="60" width="211" height="20"/>
-                                                    <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
-                                                    <sliderCell key="cell" controlSize="small" continuous="YES" enabled="NO" state="on" alignment="left" maxValue="1" doubleValue="1" tickMarkPosition="below" numberOfTickMarks="5" sliderType="linear" id="415">
-                                                        <font key="font" metaFont="smallSystem"/>
-                                                    </sliderCell>
-                                                    <connections>
-                                                        <action selector="changeVoice2Volume:" target="386" id="678"/>
-                                                    </connections>
-                                                </slider>
                                                 <textField focusRingType="none" verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="412">
                                                     <rect key="frame" x="20" y="120" width="30" height="11"/>
                                                     <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
@@ -472,22 +464,52 @@
                                                         <action selector="collapse:" target="386" id="537"/>
                                                     </connections>
                                                 </button>
+                                                <slider verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="406">
+                                                    <rect key="frame" x="77" y="30" width="211" height="20"/>
+                                                    <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
+                                                    <sliderCell key="cell" controlSize="small" continuous="YES" enabled="NO" state="on" alignment="left" maxValue="1" doubleValue="1" tickMarkPosition="below" numberOfTickMarks="5" sliderType="linear" id="419">
+                                                        <font key="font" metaFont="smallSystem"/>
+                                                    </sliderCell>
+                                                    <connections>
+                                                        <action selector="changeVoiceVolume:" target="386" id="676"/>
+                                                    </connections>
+                                                </slider>
+                                                <slider verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="407">
+                                                    <rect key="frame" x="77" y="90" width="211" height="20"/>
+                                                    <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
+                                                    <sliderCell key="cell" controlSize="small" continuous="YES" enabled="NO" state="on" alignment="left" maxValue="1" doubleValue="1" tickMarkPosition="below" numberOfTickMarks="5" sliderType="linear" id="418">
+                                                        <font key="font" metaFont="smallSystem"/>
+                                                    </sliderCell>
+                                                    <connections>
+                                                        <action selector="changeVoiceVolume:" target="386" id="677"/>
+                                                    </connections>
+                                                </slider>
+                                                <slider verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="410">
+                                                    <rect key="frame" x="77" y="60" width="211" height="20"/>
+                                                    <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
+                                                    <sliderCell key="cell" controlSize="small" continuous="YES" enabled="NO" state="on" alignment="left" maxValue="1" doubleValue="1" tickMarkPosition="below" numberOfTickMarks="5" sliderType="linear" id="415">
+                                                        <font key="font" metaFont="smallSystem"/>
+                                                    </sliderCell>
+                                                    <connections>
+                                                        <action selector="changeVoiceVolume:" target="386" id="678"/>
+                                                    </connections>
+                                                </slider>
                                             </subviews>
                                             <connections>
                                                 <outlet property="disclosureTriangle" destination="411" id="538"/>
                                                 <outlet property="titleText" destination="412" id="557"/>
                                                 <outlet property="voice1Label" destination="404" id="670"/>
                                                 <outlet property="voice1Mute" destination="405" id="679"/>
-                                                <outlet property="voice1Slider" destination="407" id="673"/>
                                                 <outlet property="voice1Solo" destination="660" id="680"/>
                                                 <outlet property="voice2Label" destination="408" id="671"/>
                                                 <outlet property="voice2Mute" destination="662" id="681"/>
-                                                <outlet property="voice2Slider" destination="410" id="675"/>
                                                 <outlet property="voice2Solo" destination="663" id="682"/>
                                                 <outlet property="voice3Label" destination="409" id="672"/>
                                                 <outlet property="voice3Mute" destination="666" id="683"/>
-                                                <outlet property="voice3Slider" destination="406" id="674"/>
                                                 <outlet property="voice3Solo" destination="667" id="684"/>
+                                                <outlet property="voice1Slider" destination="407" id="673"/>
+                                                <outlet property="voice2Slider" destination="410" id="675"/>
+                                                <outlet property="voice3Slider" destination="406" id="674"/>
                                             </connections>
                                         </customView>
                                         <customView clipsToBounds="YES" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="384" customClass="SPOscilloscopeView">
@@ -528,6 +550,8 @@
                                     <connections>
                                         <outlet property="oscilloscopeView" destination="432" id="659"/>
                                         <outlet property="sidRegisterView" destination="427" id="729"/>
+                                        <outlet property="registerSIDSelector" destination="register-sid-popup" id="register-sid-outlet"/>
+                                        <outlet property="mixerSIDSelector" destination="mixer-sid-popup" id="mixer-sid-outlet"/>
                                     </connections>
                                 </customView>
                             </subviews>

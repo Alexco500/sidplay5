@@ -2021,7 +2021,10 @@ static NSImage* SPRepeatSingleButtonImage = nil;
 			[cell setAttributedStringValue:name];
 		}
 	
-		[cell setLineBreakMode:NSLineBreakByTruncatingMiddle];
+        NSString *identifier = tableColumn.identifier;
+        BOOL metadataColumn = [identifier isEqualToString:@"title"] || [identifier isEqualToString:@"author"] ||
+                              [identifier isEqualToString:@"released"];
+        [cell setLineBreakMode:metadataColumn ? NSLineBreakByTruncatingTail : NSLineBreakByTruncatingMiddle];
 	}
 }
 

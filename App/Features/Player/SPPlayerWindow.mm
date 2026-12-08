@@ -422,6 +422,7 @@ AudioCoreDriverNew* audioDriver = nil;
         player.allowsHardwareOutput = YES;
         audioDriver->initialize(player);
         [player setAudioDriver:audioDriver];
+        [[NSNotificationCenter defaultCenter] postNotificationName:SPTuneChangedNotification object:self];
         return;
     }
     
