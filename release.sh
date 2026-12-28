@@ -11,12 +11,13 @@ usage() {
     cat <<EOF
 Aufruf im Sidplay5-Projekt
   ./release.sh --check             Lokaler Release-Test mit Xcode-Projektsignatur
-  ./release.sh                     Developer-ID-Build und signierter Appcast, ohne Notarisierung
+  ./release.sh                     Developer-ID-Build und signiertes ZIP, ohne Notarisierung
   ./release.sh --notarize PROFIL   Zusätzlich zur Notarisierung an Apple senden und Ticket anheften
   ./release.sh --app PFAD          Bereits notarisierte SIDPLAY.app aus Xcode verpacken
 
 PROFIL ist ein gespeichertes Schlüsselbundprofil von xcrun notarytool.
 Sparkle verwendet den vorhandenen EdDSA-Schlüssel im Schlüsselbund.
+Der Appcast enthält nur den aktuellen Build mit seinem GitHub-Release-Link.
 Werkzeuge: $SPARKLE_BIN
 Ausgabe: build/releases/ (ohne Notarisierung unter build/previews/)
 Kein Upload zu GitHub, kein Commit und keine Änderung an $FEED.
@@ -101,6 +102,7 @@ codesign --verify --deep --strict --verbose=1 "$app"
 
 tag="v${version}_${build}"
 prefix="$REPO/releases/download/$tag/"
+release_url="$REPO/releases/tag/$tag"
 echo "SIDPLAY $version ($build), SIDPlayer.framework $(plist "$app/Contents/Frameworks/SIDPlayer.framework/Resources/Info.plist" CFBundleShortVersionString)"
 # Nicht versehentlich einen schon veröffentlichten Build erneut anbieten.
 newer=$(/usr/bin/xmllint --nonet --xpath \
@@ -136,19 +138,20 @@ if [[ $mode != local ]]; then
     spctl --assess --type execute --verbose=2 "$app"
 fi
 
-# Nur das endgültige ZIP an Sparkle übergeben. Die bestehende Feed-Historie bleibt erhalten.
+# Der bisherige Feed dient nur zur Versionsprüfung. Im leeren Ausgabeordner
+# erzeugt Sparkle einen neuen Feed für genau das fertig verpackte Release.
 out="$work/files"
 mkdir "$out"
 zip="$out/SIDPLAY.zip"
 xml="$out/${FEED##*/}"
 zip_app "$zip"
-cp "$FEED" "$xml"
-"$generator" --download-url-prefix "$prefix" --link "$REPO/releases/tag/$tag" \
-    --maximum-deltas 0 --maximum-versions 0 -o "$xml" "$out"
+"$generator" --download-url-prefix "$prefix" --link "$release_url" \
+    --maximum-deltas 0 --maximum-versions 1 -o "$xml" "$out"
 
 item="/rss/channel/item[*[local-name()='version' and text()='$build']]"
 xpath() { /usr/bin/xmllint --nonet --xpath "$1" "$xml"; }
-[[ $(xpath "count($item/enclosure)") == 1 &&
+[[ $(xpath "count(/rss/channel/item)") == 1 &&
+   $(xpath "count($item/enclosure)") == 1 &&
    $(xpath "string($item/*[local-name()='shortVersionString'])") == "$version" &&
    $(xpath "string($item/enclosure/@url)") == "${prefix}SIDPLAY.zip" &&
    $(xpath "string($item/enclosure/@length)") == "$(stat -f %z "$zip")" ]] ||
@@ -156,7 +159,7 @@ xpath() { /usr/bin/xmllint --nonet --xpath "$1" "$xml"; }
 signature=$(xpath "string($item/enclosure/@*[local-name()='edSignature'])")
 [[ -n "$signature" ]] || die "EdDSA-Signatur fehlt. Sparkle-Schlüssel im Schlüsselbund prüfen."
 # Mit dem öffentlichen Schlüssel aus der App prüfen, ohne den privaten Schlüssel auszulesen.
-xcrun swift - "$zip" "$key" "$signature" <<'SWIFT'
+xcrun swift - "$zip" "$key" "$signature" "$xml" "SIDPLAY $version ($build)" "$release_url" <<'SWIFT'
 import Foundation
 import CryptoKit
 let args = CommandLine.arguments
@@ -167,7 +170,23 @@ guard let raw = Data(base64Encoded: args[2]), let signature = Data(base64Encoded
     print("Fehler: Die ZIP-Signatur passt nicht zum SUPublicEDKey der App.")
     exit(1)
 }
+// Die EdDSA-Signatur des ZIPs bleibt beim Ergänzen der Release-Metadaten unverändert.
+let url = URL(fileURLWithPath: args[4])
+let feed = try XMLDocument(contentsOf: url, options: .nodeLoadExternalEntitiesNever)
+guard let item = try feed.nodes(forXPath: "/rss/channel/item").first as? XMLElement,
+      let title = item.elements(forName: "title").first else {
+    print("Fehler: Im Appcast fehlt der Release-Titel.")
+    exit(1)
+}
+title.stringValue = args[5]
+item.addChild(XMLElement(name: "sparkle:releaseNotesLink", stringValue: args[6]))
+try feed.xmlData(options: [.nodePrettyPrint, .nodeCompactEmptyElement]).write(to: url, options: .atomic)
 SWIFT
+
+[[ $(xpath "string($item/title)") == "SIDPLAY $version ($build)" &&
+   $(xpath "count($item/*[local-name()='releaseNotesLink'])") == 1 &&
+   $(xpath "string($item/*[local-name()='releaseNotesLink'])") == "$release_url" ]] ||
+    die "Titel oder Release-Notes-Link im Appcast stimmt nicht."
 
 # Erst nach erfolgreicher Prüfung als fertiges Ergebnis kennzeichnen.
 dest="$work/geprueft"
