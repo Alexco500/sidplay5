@@ -18,7 +18,6 @@
 		1F40A9570D3AAFC400AD3B5D /* minus.tiff in Resources */ = {isa = PBXBuildFile; fileRef = 1F40A9560D3AAFC300AD3B5D /* minus.tiff */; };
 		1F41C53F0D5E11A30070C628 /* Credits.rtf in Resources */ = {isa = PBXBuildFile; fileRef = 1F41C53D0D5E11A30070C628 /* Credits.rtf */; };
 		1F5173E20CF9A9BD0064AFA2 /* InfoWindow.xib in Resources */ = {isa = PBXBuildFile; fileRef = 1F5173E00CF9A9BD0064AFA2 /* InfoWindow.xib */; };
-
 		1F5D1A530D144FBA00BB2D17 /* notfound.png in Resources */ = {isa = PBXBuildFile; fileRef = 1F5D1A520D144FBA00BB2D17 /* notfound.png */; };
 		1F723C7F1BBC8F8800D69348 /* SIDMusic.mdimporter in Copy Spotlight Plugin */ = {isa = PBXBuildFile; fileRef = 1F4E75A40CEF9DAC00A5A695 /* SIDMusic.mdimporter */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
 		1FCE7F1B1BEEA6CA00BA374A /* display_left.png in Resources */ = {isa = PBXBuildFile; fileRef = 1FCE7F151BEEA6CA00BA374A /* display_left.png */; };
@@ -39,8 +38,6 @@
 		1FD3B2841BF15A000051A741 /* remixRating5@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 1FD3B27D1BF15A000051A741 /* remixRating5@2x.png */; };
 		1FD3B2851BF15A000051A741 /* remixRating6@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 1FD3B27E1BF15A000051A741 /* remixRating6@2x.png */; };
 		1FE738F10D03E82100C37ADB /* timedivider.tiff in Resources */ = {isa = PBXBuildFile; fileRef = 1FE738C20D03E82100C37ADB /* timedivider.tiff */; };
-
-
 		1FE738FC0D03E82100C37ADB /* psid.icns in Resources */ = {isa = PBXBuildFile; fileRef = 1FE738CD0D03E82100C37ADB /* psid.icns */; };
 		1FE739010D03E82100C37ADB /* numberlarge9.tiff in Resources */ = {isa = PBXBuildFile; fileRef = 1FE738D20D03E82100C37ADB /* numberlarge9.tiff */; };
 		1FE739020D03E82100C37ADB /* numberlarge8.tiff in Resources */ = {isa = PBXBuildFile; fileRef = 1FE738D30D03E82100C37ADB /* numberlarge8.tiff */; };
@@ -53,7 +50,6 @@
 		1FE739090D03E82100C37ADB /* numberlarge1.tiff in Resources */ = {isa = PBXBuildFile; fileRef = 1FE738DA0D03E82100C37ADB /* numberlarge1.tiff */; };
 		1FE7390A0D03E82100C37ADB /* numberlarge0.tiff in Resources */ = {isa = PBXBuildFile; fileRef = 1FE738DB0D03E82100C37ADB /* numberlarge0.tiff */; };
 		1FE7390B0D03E82100C37ADB /* logo.qtz in Resources */ = {isa = PBXBuildFile; fileRef = 1FE738DC0D03E82100C37ADB /* logo.qtz */; };
-
 		1FEB2CFC0FB724B600AD9F79 /* remixRating2.png in Resources */ = {isa = PBXBuildFile; fileRef = 1FEB2CF50FB724B600AD9F79 /* remixRating2.png */; };
 		1FEB2CFD0FB724B600AD9F79 /* remixRating0.png in Resources */ = {isa = PBXBuildFile; fileRef = 1FEB2CF60FB724B600AD9F79 /* remixRating0.png */; };
 		1FEB2CFE0FB724B600AD9F79 /* remixRating4.png in Resources */ = {isa = PBXBuildFile; fileRef = 1FEB2CF70FB724B600AD9F79 /* remixRating4.png */; };
@@ -62,14 +58,12 @@
 		1FEB2D010FB724B600AD9F79 /* remixRating1.png in Resources */ = {isa = PBXBuildFile; fileRef = 1FEB2CFA0FB724B600AD9F79 /* remixRating1.png */; };
 		1FEB2D020FB724B600AD9F79 /* remixRating6.png in Resources */ = {isa = PBXBuildFile; fileRef = 1FEB2CFB0FB724B600AD9F79 /* remixRating6.png */; };
 		1FF0D9670D01D6B100796FBF /* MainMenu.xib in Resources */ = {isa = PBXBuildFile; fileRef = 1FF0D9650D01D6B100796FBF /* MainMenu.xib */; };
-
 		29C675F910DCA2C04E079939 /* SPBrowserDataSource.m in Sources */ = {isa = PBXBuildFile; fileRef = 1F38966B0CEE37DF00942B17 /* SPBrowserDataSource.m */; };
 		2F71F592FDDE34D91F1E8E20 /* SPPlayerWindow.mm in Sources */ = {isa = PBXBuildFile; fileRef = 1FDD6E790D82E40E00489870 /* SPPlayerWindow.mm */; };
 		5084C548C8FDE6CF8FD7A891 /* PlayerUsbWorker.m in Sources */ = {isa = PBXBuildFile; fileRef = DA529CBC2F9C162D00FD8AC7 /* PlayerUsbWorker.m */; };
 		515B6C1F0F14AE0CDCDA6159 /* SPMiniPlayerWindow.m in Sources */ = {isa = PBXBuildFile; fileRef = 1FDD6E770D82E40E00489870 /* SPMiniPlayerWindow.m */; };
 		534ABAC4E2E1A70686AA6F4C /* SPInfoView.m in Sources */ = {isa = PBXBuildFile; fileRef = 1F5174250CF9B7870064AFA2 /* SPInfoView.m */; };
 		5B637FAFCB37975E52D7BF3A /* SPPredicateEditorController.m in Sources */ = {isa = PBXBuildFile; fileRef = 1FB8FE030D17107000945D64 /* SPPredicateEditorController.m */; };
-
 		63C240F3463F3F9A7C020F62 /* SPMixerView.m in Sources */ = {isa = PBXBuildFile; fileRef = 1F25A4900CFCC6510063F7E7 /* SPMixerView.m */; };
 		63FC05994582807DEE553D9F /* SPStilBrowserController.m in Sources */ = {isa = PBXBuildFile; fileRef = 1F00F6240D053D8000E91BB9 /* SPStilBrowserController.m */; };
 		6F48DFF3F16EFF08F0C42FF9 /* SPInfoWindowController.m in Sources */ = {isa = PBXBuildFile; fileRef = 1F5173E70CF9A9F30064AFA2 /* SPInfoWindowController.m */; };
@@ -79,8 +73,6 @@
 		81534C546F8187AFAA1B9DE9 /* SPColorProvider.m in Sources */ = {isa = PBXBuildFile; fileRef = 1FEF90520D02E5550014D7B2 /* SPColorProvider.m */; };
 		84801965FF2F8A268BCF4191 /* SPSimplePlaylist.m in Sources */ = {isa = PBXBuildFile; fileRef = 1F207AD90D414B5400BBEF40 /* SPSimplePlaylist.m */; };
 		869780980D0669622ED310E3 /* SPTuneInfoView.m in Sources */ = {isa = PBXBuildFile; fileRef = 1F25A3E50CFCB7A70063F7E7 /* SPTuneInfoView.m */; };
-
-
 		8B21389644CD5A89BF824C86 /* SPInfoContainerView.m in Sources */ = {isa = PBXBuildFile; fileRef = 1F5174280CF9BA810064AFA2 /* SPInfoContainerView.m */; };
 		8C1F5070A2253C2E46233C33 /* SPFilterControlView.m in Sources */ = {isa = PBXBuildFile; fileRef = 1F25A4930CFCC6F30063F7E7 /* SPFilterControlView.m */; };
 		8C6862403BAE4E4D7B6C1694 /* SIDPlayer.framework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = C2908F8F19DD3EFA70B64C06 /* SIDPlayer.framework */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
@@ -88,7 +80,6 @@
 		90293CE11F07DB1DD536D74F /* SPApplicationStorageController.m in Sources */ = {isa = PBXBuildFile; fileRef = 1FD866B70D0AE44600CFC1FD /* SPApplicationStorageController.m */; };
 		91AA0DDFD303D0A819529F7A /* SPOscilloscopeWindowController.m in Sources */ = {isa = PBXBuildFile; fileRef = DA5578132CDE20ED005C2A42 /* SPOscilloscopeWindowController.m */; };
 		971756503C8C03EFA5881B36 /* SIDPlayer.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C2908F8F19DD3EFA70B64C06 /* SIDPlayer.framework */; };
-
 		99A6D06947CD078F2D6D046E /* PlayerWrapper.mm in Sources */ = {isa = PBXBuildFile; fileRef = DA557D662AC720CC00C02288 /* PlayerWrapper.mm */; };
 		9E59E819F0297841218B41BA /* SPSourceListItem.m in Sources */ = {isa = PBXBuildFile; fileRef = 1F3895BF0CED826800942B17 /* SPSourceListItem.m */; };
 		A4452447818C2AF0ADFFBFC3 /* SPRemixKwedOrgController.m in Sources */ = {isa = PBXBuildFile; fileRef = 1FEB2ADA0FB5C14900AD9F79 /* SPRemixKwedOrgController.m */; };
@@ -116,7 +107,6 @@
 		DA056EFC2A2674580096847B /* AudioUnit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = DA056EFB2A2674580096847B /* AudioUnit.framework */; };
 		DA557D522AC6E9F000C02288 /* Quartz.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = DA056EF72A1790310096847B /* Quartz.framework */; };
 		DA557D5C2AC6E9F000C02288 /* PreviewViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = DA557D5A2AC6E9F000C02288 /* PreviewViewController.xib */; };
-		DA557D612AC6E9F000C02288 /* SIDTuneViewer.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = DA557D512AC6E9F000C02288 /* SIDTuneViewer.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		DA557D6F2ACAF64700C02288 /* AudioUnit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = DA056EFB2A2674580096847B /* AudioUnit.framework */; };
 		DA557D702ACAF64F00C02288 /* CoreAudio.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = DA056EF02A178FE00096847B /* CoreAudio.framework */; };
 		DA58073E30AFB59300C2B4D3 /* AudioCoreDriverNew.mm in Sources */ = {isa = PBXBuildFile; fileRef = DAA731AB29E4AF4A00B274D5 /* AudioCoreDriverNew.mm */; };
@@ -126,7 +116,7 @@
 		DAB81A1F28686C670075CB8E /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = DAB81A1E28686C670075CB8E /* Images.xcassets */; };
 		DAB81A25286870160075CB8E /* LAME.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = DAACB1D22804C92F0029ED3C /* LAME.framework */; };
 		DAB81A26286870160075CB8E /* LAME.framework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = DAACB1D22804C92F0029ED3C /* LAME.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
-		DAB81A2928689D100075CB8E /* psid64 in CopyFiles */ = {isa = PBXBuildFile; fileRef = 1F40A5F20D3A364200AD3B5D /* psid64 */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
+		DAB81A2928689D100075CB8E /* psid64 in Embed psid64 */ = {isa = PBXBuildFile; fileRef = 1F40A5F20D3A364200AD3B5D /* psid64 */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
 		DAC0509A2D369DCC009892D4 /* Sparkle.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = DAC050992D369DCC009892D4 /* Sparkle.framework */; };
 		DAC0509B2D369DE2009892D4 /* Sparkle.framework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = DAC050992D369DCC009892D4 /* Sparkle.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
 		DAEE5F5E2A57F20E00F912CE /* MediaPlayer.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = DAEE5F5F2A57F20E00F912CE /* MediaPlayer.framework */; };
@@ -182,7 +172,6 @@
 			dstPath = "";
 			dstSubfolderSpec = 13;
 			files = (
-				DA557D612AC6E9F000C02288 /* SIDTuneViewer.appex in Embed Foundation Extensions */,
 			);
 			name = "Embed Foundation Extensions";
 			runOnlyForDeploymentPostprocessing = 0;
@@ -200,16 +189,16 @@
 			name = "Embed Frameworks";
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		DAB81A2828689CFB0075CB8E /* CopyFiles */ = {
+		DAB81A2828689CFB0075CB8E /* Embed psid64 */ = {
 			isa = PBXCopyFilesBuildPhase;
 			buildActionMask = 2147483647;
 			dstPath = "";
 			dstSubfolderSpec = 6;
 			files = (
-				DAB81A2928689D100075CB8E,
+				DAB81A2928689D100075CB8E /* psid64 in Embed psid64 */,
 			);
-			runOnlyForDeploymentPostprocessing = 0;
 			name = "Embed psid64";
+			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXCopyFilesBuildPhase section */
 
@@ -218,9 +207,6 @@
 		1A8FF3A3232F473D8655C9B7 /* SIDPLAY-Version.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; name = "SIDPLAY-Version.xcconfig"; path = "Configuration/SIDPLAY-Version.xcconfig"; sourceTree = SOURCE_ROOT; };
 		1F00F6230D053D8000E91BB9 /* SPStilBrowserController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = SPStilBrowserController.h; path = App/Features/STIL/SPStilBrowserController.h; sourceTree = SOURCE_ROOT; };
 		1F00F6240D053D8000E91BB9 /* SPStilBrowserController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = SPStilBrowserController.m; path = App/Features/STIL/SPStilBrowserController.m; sourceTree = SOURCE_ROOT; };
-
-
-
 		1F14E3F20D83F3F9001BAB20 /* SPBrowserState.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = SPBrowserState.h; path = App/Features/Library/SPBrowserState.h; sourceTree = SOURCE_ROOT; };
 		1F14E3F30D83F3F9001BAB20 /* SPBrowserState.m */ = {isa = PBXFileReference; explicitFileType = sourcecode.c.objc; fileEncoding = 4; name = SPBrowserState.m; path = App/Features/Library/SPBrowserState.m; sourceTree = SOURCE_ROOT; };
 		1F207AD80D414B5400BBEF40 /* SPSimplePlaylist.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = SPSimplePlaylist.h; path = App/Features/Playlists/SPSimplePlaylist.h; sourceTree = SOURCE_ROOT; };
@@ -254,17 +240,9 @@
 		1F38966B0CEE37DF00942B17 /* SPBrowserDataSource.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = SPBrowserDataSource.m; path = App/Features/Library/SPBrowserDataSource.m; sourceTree = SOURCE_ROOT; };
 		1F38966D0CEE383900942B17 /* SPBrowserItem.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = SPBrowserItem.h; path = App/Features/Library/SPBrowserItem.h; sourceTree = SOURCE_ROOT; };
 		1F38966E0CEE383900942B17 /* SPBrowserItem.m */ = {isa = PBXFileReference; explicitFileType = sourcecode.c.objc; fileEncoding = 4; name = SPBrowserItem.m; path = App/Features/Library/SPBrowserItem.m; sourceTree = SOURCE_ROOT; };
-		1F40A5F20D3A364200AD3B5D /* psid64 */ = {
-			path = Shared/Tools/psid64;
-			isa = PBXFileReference;
-			name = psid64;
-			lastKnownFileType = "compiled.mach-o.executable";
-			sourceTree = SOURCE_ROOT;
-		};
+		1F40A5F20D3A364200AD3B5D /* psid64 */ = {isa = PBXFileReference; lastKnownFileType = "compiled.mach-o.executable"; name = psid64; path = Shared/Tools/psid64; sourceTree = SOURCE_ROOT; };
 		1F40A9560D3AAFC300AD3B5D /* minus.tiff */ = {isa = PBXFileReference; lastKnownFileType = image.tiff; name = minus.tiff; path = App/Resources/LegacyImages/minus.tiff; sourceTree = SOURCE_ROOT; };
 		1F46266A0D9AEE5000C12916 /* SPBrowserDataSource.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = SPBrowserDataSource.m; path = App/Features/Library/SPBrowserDataSource.m; sourceTree = SOURCE_ROOT; };
-
-
 		1F4E759E0CEF9DAC00A5A695 /* sidmdplugin.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; name = sidmdplugin.xcodeproj; path = Extensions/Spotlight/sidmdplugin.xcodeproj; sourceTree = SOURCE_ROOT; };
 		1F5173E60CF9A9F30064AFA2 /* SPInfoWindowController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = SPInfoWindowController.h; path = App/Features/TuneInfo/SPInfoWindowController.h; sourceTree = SOURCE_ROOT; };
 		1F5173E70CF9A9F30064AFA2 /* SPInfoWindowController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = SPInfoWindowController.m; path = App/Features/TuneInfo/SPInfoWindowController.m; sourceTree = SOURCE_ROOT; };
@@ -276,10 +254,7 @@
 		1F5174280CF9BA810064AFA2 /* SPInfoContainerView.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = SPInfoContainerView.m; path = App/Features/TuneInfo/SPInfoContainerView.m; sourceTree = SOURCE_ROOT; };
 		1F543C900D36ADB500637B8A /* SPExportController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = SPExportController.h; path = App/Features/Export/SPExportController.h; sourceTree = SOURCE_ROOT; };
 		1F543C910D36ADB500637B8A /* SPExportController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = SPExportController.m; path = App/Features/Export/SPExportController.m; sourceTree = SOURCE_ROOT; };
-
 		1F5D1A520D144FBA00BB2D17 /* notfound.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = notfound.png; path = App/Resources/LegacyImages/notfound.png; sourceTree = SOURCE_ROOT; };
-
-
 		1FAE8CF70D31945B009D1F9D /* SPExporter.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = SPExporter.h; path = App/Features/Export/SPExporter.h; sourceTree = SOURCE_ROOT; };
 		1FAE8CF80D31945B009D1F9D /* SPExporter.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = SPExporter.m; path = App/Features/Export/SPExporter.m; sourceTree = SOURCE_ROOT; };
 		1FAE8DBB0D32CDEB009D1F9D /* SPExportOptionsPanel.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = SPExportOptionsPanel.h; path = App/Features/Export/SPExportOptionsPanel.h; sourceTree = SOURCE_ROOT; };
@@ -316,8 +291,6 @@
 		1FDD6E780D82E40E00489870 /* SPPlayerWindow.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = SPPlayerWindow.h; path = App/Features/Player/SPPlayerWindow.h; sourceTree = SOURCE_ROOT; };
 		1FDD6E790D82E40E00489870 /* SPPlayerWindow.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; name = SPPlayerWindow.mm; path = App/Features/Player/SPPlayerWindow.mm; sourceTree = SOURCE_ROOT; };
 		1FE738C20D03E82100C37ADB /* timedivider.tiff */ = {isa = PBXFileReference; lastKnownFileType = image.tiff; name = timedivider.tiff; path = App/Resources/LegacyImages/timedivider.tiff; sourceTree = SOURCE_ROOT; };
-
-
 		1FE738CD0D03E82100C37ADB /* psid.icns */ = {isa = PBXFileReference; lastKnownFileType = image.icns; name = psid.icns; path = App/Resources/LegacyImages/psid.icns; sourceTree = SOURCE_ROOT; };
 		1FE738D20D03E82100C37ADB /* numberlarge9.tiff */ = {isa = PBXFileReference; lastKnownFileType = image.tiff; name = numberlarge9.tiff; path = App/Resources/LegacyImages/numberlarge9.tiff; sourceTree = SOURCE_ROOT; };
 		1FE738D30D03E82100C37ADB /* numberlarge8.tiff */ = {isa = PBXFileReference; lastKnownFileType = image.tiff; name = numberlarge8.tiff; path = App/Resources/LegacyImages/numberlarge8.tiff; sourceTree = SOURCE_ROOT; };
@@ -330,7 +303,6 @@
 		1FE738DA0D03E82100C37ADB /* numberlarge1.tiff */ = {isa = PBXFileReference; lastKnownFileType = image.tiff; name = numberlarge1.tiff; path = App/Resources/LegacyImages/numberlarge1.tiff; sourceTree = SOURCE_ROOT; };
 		1FE738DB0D03E82100C37ADB /* numberlarge0.tiff */ = {isa = PBXFileReference; lastKnownFileType = image.tiff; name = numberlarge0.tiff; path = App/Resources/LegacyImages/numberlarge0.tiff; sourceTree = SOURCE_ROOT; };
 		1FE738DC0D03E82100C37ADB /* logo.qtz */ = {isa = PBXFileReference; lastKnownFileType = file.bplist; name = logo.qtz; path = App/Resources/LegacyImages/logo.qtz; sourceTree = SOURCE_ROOT; };
-
 		1FEB2AD90FB5C14900AD9F79 /* SPRemixKwedOrgController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = SPRemixKwedOrgController.h; path = App/Features/Remixes/SPRemixKwedOrgController.h; sourceTree = SOURCE_ROOT; };
 		1FEB2ADA0FB5C14900AD9F79 /* SPRemixKwedOrgController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = SPRemixKwedOrgController.m; path = App/Features/Remixes/SPRemixKwedOrgController.m; sourceTree = SOURCE_ROOT; };
 		1FEB2CF50FB724B600AD9F79 /* remixRating2.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = remixRating2.png; path = App/Resources/LegacyImages/remixRating2.png; sourceTree = SOURCE_ROOT; };
@@ -354,7 +326,6 @@
 		8D1107320486CEB800E47090 /* SIDPLAY.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = SIDPLAY.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		A9E0C1AD79CA5907F875C8DF /* k.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = k.h; path = Shared/Playback/ROMs/k.h; sourceTree = SOURCE_ROOT; };
 		AA4ACA445B3FBAF47CDE31AC /* README.md */ = {isa = PBXFileReference; lastKnownFileType = text; path = README.md; sourceTree = SOURCE_ROOT; };
-		AD871A48EA7025CB6D5A0815 /* Legacy */ = {isa = PBXFileReference; lastKnownFileType = folder; path = Legacy; sourceTree = SOURCE_ROOT; };
 		BCB338BF6A2FB49A0486CA60 /* LICENSE */ = {isa = PBXFileReference; lastKnownFileType = text; path = LICENSE; sourceTree = SOURCE_ROOT; };
 		C2908F8F19DD3EFA70B64C06 /* SIDPlayer.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SIDPlayer.framework; path = Frameworks/SIDPlayer.framework; sourceTree = SOURCE_ROOT; };
 		DA056EEC2A178FCA0096847B /* Cocoa.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Cocoa.framework; path = System/Library/Frameworks/Cocoa.framework; sourceTree = SDKROOT; };
@@ -365,8 +336,6 @@
 		DA056EF72A1790310096847B /* Quartz.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Quartz.framework; path = System/Library/Frameworks/Quartz.framework; sourceTree = SDKROOT; };
 		DA056EFB2A2674580096847B /* AudioUnit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AudioUnit.framework; path = System/Library/Frameworks/AudioUnit.framework; sourceTree = SDKROOT; };
 		DA1094592CE66290001433DC /* PlaybackSettings.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = PlaybackSettings.h; path = Shared/Playback/PlaybackSettings.h; sourceTree = SOURCE_ROOT; };
-
-
 		DA529CA12F9964C100FD8AC7 /* SIDPLAY.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; name = SIDPLAY.entitlements; path = App/Configuration/SIDPLAY.entitlements; sourceTree = SOURCE_ROOT; };
 		DA529CBC2F9C162D00FD8AC7 /* PlayerUsbWorker.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; name = PlayerUsbWorker.m; path = Shared/Playback/PlayerUsbWorker.m; sourceTree = SOURCE_ROOT; };
 		DA529CBF2F9C195200FD8AC7 /* PlayerUsbWorker.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = PlayerUsbWorker.h; path = Shared/Playback/PlayerUsbWorker.h; sourceTree = SOURCE_ROOT; };
@@ -380,8 +349,6 @@
 		DA557D512AC6E9F000C02288 /* SIDTuneViewer.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = SIDTuneViewer.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		DA557D542AC6E9F000C02288 /* PreviewViewController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = PreviewViewController.h; path = Extensions/QuickLook/PreviewViewController.h; sourceTree = SOURCE_ROOT; };
 		DA557D552AC6E9F000C02288 /* PreviewViewController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; name = PreviewViewController.m; path = Extensions/QuickLook/PreviewViewController.m; sourceTree = SOURCE_ROOT; };
-
-
 		DA557D5B2AC6E9F000C02288 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.xib; name = Base; path = Extensions/QuickLook/Base.lproj/PreviewViewController.xib; sourceTree = SOURCE_ROOT; };
 		DA557D5D2AC6E9F000C02288 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; name = Info.plist; path = Extensions/QuickLook/Info.plist; sourceTree = SOURCE_ROOT; };
 		DA557D5E2AC6E9F000C02288 /* SIDTuneViewer.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; name = SIDTuneViewer.entitlements; path = Extensions/QuickLook/SIDTuneViewer.entitlements; sourceTree = SOURCE_ROOT; };
@@ -454,14 +421,6 @@
 				57E0628B07A0EF80EAD7442A /* c.h */,
 			);
 			name = ROMs;
-			sourceTree = "<group>";
-		};
-		071CB726B51621C2D545153D /* Legacy */ = {
-			isa = PBXGroup;
-			children = (
-				AD871A48EA7025CB6D5A0815 /* Legacy */,
-			);
-			name = Legacy;
 			sourceTree = "<group>";
 		};
 		07C60595632920FDB7C1EE6D /* Library */ = {
@@ -541,12 +500,12 @@
 		};
 		1F4E759F0CEF9DAC00A5A695 /* Products */ = {
 			isa = PBXGroup;
-			name = Products;
 			children = (
-				1F4E75A40CEF9DAC00A5A695,
-				8D1107320486CEB800E47090,
-				DA557D512AC6E9F000C02288,
+				1F4E75A40CEF9DAC00A5A695 /* SIDMusic.mdimporter */,
+				8D1107320486CEB800E47090 /* SIDPLAY.app */,
+				DA557D512AC6E9F000C02288 /* SIDTuneViewer.appex */,
 			);
+			name = Products;
 			sourceTree = "<group>";
 		};
 		1FB20DA0F5A8592623DC057B /* Release */ = {
@@ -558,48 +517,47 @@
 		};
 		22FA89D0D1FC957D6A2F2D8A /* SongLengths */ = {
 			isa = PBXGroup;
-			name = SongLengths;
 			children = (
-				1FCC687B0CF073A7005AFA9A,
-				1FCC687C0CF073A7005AFA9A,
+				1FCC687B0CF073A7005AFA9A /* SongLengthDatabase.h */,
+				1FCC687C0CF073A7005AFA9A /* SongLengthDatabase.m */,
 			);
+			name = SongLengths;
 			sourceTree = "<group>";
 		};
 		29B97314FDCFA39411CA2CEA /* SIDPLAY */ = {
 			isa = PBXGroup;
-			name = SIDPLAY;
 			children = (
-				1C48CE29E4E135EE62951B22,
-				44C7E229889FE9D1BB841A79,
-				6D038C6489B966443225930B,
-				2D17C89EB2C5B87E8B0EC3B6,
-				C23108729D1809B8323E9806,
-				071CB726B51621C2D545153D,
-				1FB20DA0F5A8592623DC057B,
-				1F4E759F0CEF9DAC00A5A695,
-				AA4ACA445B3FBAF47CDE31AC,
-				BCB338BF6A2FB49A0486CA60,
+				1C48CE29E4E135EE62951B22 /* App */,
+				44C7E229889FE9D1BB841A79 /* Shared */,
+				6D038C6489B966443225930B /* Extensions */,
+				2D17C89EB2C5B87E8B0EC3B6 /* Frameworks */,
+				C23108729D1809B8323E9806 /* Configuration */,
+				1FB20DA0F5A8592623DC057B /* Release */,
+				1F4E759F0CEF9DAC00A5A695 /* Products */,
+				AA4ACA445B3FBAF47CDE31AC /* README.md */,
+				BCB338BF6A2FB49A0486CA60 /* LICENSE */,
 			);
+			name = SIDPLAY;
 			sourceTree = "<group>";
 		};
 		2D17C89EB2C5B87E8B0EC3B6 /* Frameworks */ = {
 			isa = PBXGroup;
-			name = Frameworks;
 			children = (
-				DAACB1D22804C92F0029ED3C,
-				DAC050992D369DCC009892D4,
-				C2908F8F19DD3EFA70B64C06,
-				DA056EFB2A2674580096847B,
-				DA056EEE2A178FD60096847B,
-				DAA731A929E4AEBA00B274D5,
-				DAEE5F5F2A57F20E00F912CE,
-				DA056EEC2A178FCA0096847B,
-				DA056EF02A178FE00096847B,
-				DA056EF42A178FF10096847B,
-				DA59B0DD2A07D74100233549,
-				DA056EF22A178FE80096847B,
-				DA056EF72A1790310096847B,
+				DAACB1D22804C92F0029ED3C /* LAME.framework */,
+				DAC050992D369DCC009892D4 /* Sparkle.framework */,
+				C2908F8F19DD3EFA70B64C06 /* SIDPlayer.framework */,
+				DA056EFB2A2674580096847B /* AudioUnit.framework */,
+				DA056EEE2A178FD60096847B /* AppKit.framework */,
+				DAA731A929E4AEBA00B274D5 /* AudioToolbox.framework */,
+				DAEE5F5F2A57F20E00F912CE /* MediaPlayer.framework */,
+				DA056EEC2A178FCA0096847B /* Cocoa.framework */,
+				DA056EF02A178FE00096847B /* CoreAudio.framework */,
+				DA056EF42A178FF10096847B /* Foundation.framework */,
+				DA59B0DD2A07D74100233549 /* IOKit.framework */,
+				DA056EF22A178FE80096847B /* OpenGL.framework */,
+				DA056EF72A1790310096847B /* Quartz.framework */,
 			);
+			name = Frameworks;
 			sourceTree = "<group>";
 		};
 		36B2BFE1068F2BDCCC3C85FC /* STIL */ = {
@@ -622,27 +580,27 @@
 		};
 		44C7E229889FE9D1BB841A79 /* Shared */ = {
 			isa = PBXGroup;
-			name = Shared;
 			children = (
-				07D95A56418F38CDB3007EAA,
-				832256DCE4EFBE80A9FE1E5F,
+				07D95A56418F38CDB3007EAA /* Playback */,
+				832256DCE4EFBE80A9FE1E5F /* Tools */,
 			);
+			name = Shared;
 			sourceTree = "<group>";
 		};
 		508239E6AD4A5887847038F4 /* QuickLook */ = {
 			isa = PBXGroup;
-			name = QuickLook;
 			children = (
-				DA557D662AC720CC00C02288,
-				DA557D5D2AC6E9F000C02288,
-				DA557D5E2AC6E9F000C02288,
-				DA557D6B2ACAB6A300C02288,
-				DA557D6C2ACAB6A300C02288,
-				DA557D552AC6E9F000C02288,
-				DA557D542AC6E9F000C02288,
-				DA557D682AC720F300C02288,
-				DA557D5A2AC6E9F000C02288,
+				DA557D662AC720CC00C02288 /* PlayerWrapper.mm */,
+				DA557D5D2AC6E9F000C02288 /* Info.plist */,
+				DA557D5E2AC6E9F000C02288 /* SIDTuneViewer.entitlements */,
+				DA557D6B2ACAB6A300C02288 /* PVScopeView.h */,
+				DA557D6C2ACAB6A300C02288 /* PVScopeView.m */,
+				DA557D552AC6E9F000C02288 /* PreviewViewController.m */,
+				DA557D542AC6E9F000C02288 /* PreviewViewController.h */,
+				DA557D682AC720F300C02288 /* PlayerWrapper.h */,
+				DA557D5A2AC6E9F000C02288 /* PreviewViewController.xib */,
 			);
+			name = QuickLook;
 			sourceTree = "<group>";
 		};
 		5626322DD16D4D8DFCC57E41 /* Configuration */ = {
@@ -676,50 +634,50 @@
 		};
 		630B08E3B29B4B088D36CB6E /* LegacyImages */ = {
 			isa = PBXGroup;
-			name = LegacyImages;
 			children = (
-				1FEB2CF80FB724B600AD9F79,
-				1FEB2CF90FB724B600AD9F79,
-				1FEB2CF60FB724B600AD9F79,
-				1FEB2CF70FB724B600AD9F79,
-				1FCE7F1A1BEEA6CA00BA374A,
-				1FD3B2751BF1588D0051A741,
-				1FEB2CF50FB724B600AD9F79,
-				1FD3B2741BF1588D0051A741,
-				1F5D1A520D144FBA00BB2D17,
-				1FE738CD0D03E82100C37ADB,
-				1FD3B27E1BF15A000051A741,
-				1FCE7F181BEEA6CA00BA374A,
-				1F30AF6D0D0C6E7200C162A2,
-				1FCE7F151BEEA6CA00BA374A,
-				1FE738DC0D03E82100C37ADB,
-				1FD3B27C1BF15A000051A741,
-				1FCE7F191BEEA6CA00BA374A,
-				1FCE7F161BEEA6CA00BA374A,
-				1FE738DA0D03E82100C37ADB,
-				1FD3B27D1BF15A000051A741,
-				1FD3B27A1BF15A000051A741,
-				1FCE7F171BEEA6CA00BA374A,
-				1FE738DB0D03E82100C37ADB,
-				1FD3B27B1BF15A000051A741,
-				1F30AB7A0D0AFC3800C162A2,
-				1FE738D80D03E82100C37ADB,
-				1FD3B2781BF15A000051A741,
-				1FE738D90D03E82100C37ADB,
-				1FE738D60D03E82100C37ADB,
-				1FD3B2791BF15A000051A741,
-				1FE738C20D03E82100C37ADB,
-				1FE738D70D03E82100C37ADB,
-				1FE738D40D03E82100C37ADB,
-				1FE738D50D03E82100C37ADB,
-				1FEB2CFA0FB724B600AD9F79,
-				1FE738D20D03E82100C37ADB,
-				1FD3B2701BF14DE40051A741,
-				1FD3B26E1BF14C840051A741,
-				1FEB2CFB0FB724B600AD9F79,
-				1FE738D30D03E82100C37ADB,
-				1F40A9560D3AAFC300AD3B5D,
+				1FEB2CF80FB724B600AD9F79 /* remixRating5.png */,
+				1FEB2CF90FB724B600AD9F79 /* remixRating3.png */,
+				1FEB2CF60FB724B600AD9F79 /* remixRating0.png */,
+				1FEB2CF70FB724B600AD9F79 /* remixRating4.png */,
+				1FCE7F1A1BEEA6CA00BA374A /* display_right@2x.png */,
+				1FD3B2751BF1588D0051A741 /* fingerCursor@2x.png */,
+				1FEB2CF50FB724B600AD9F79 /* remixRating2.png */,
+				1FD3B2741BF1588D0051A741 /* fingerCursor.png */,
+				1F5D1A520D144FBA00BB2D17 /* notfound.png */,
+				1FE738CD0D03E82100C37ADB /* psid.icns */,
+				1FD3B27E1BF15A000051A741 /* remixRating6@2x.png */,
+				1FCE7F181BEEA6CA00BA374A /* display_middle@2x.png */,
+				1F30AF6D0D0C6E7200C162A2 /* dragBadge.tiff */,
+				1FCE7F151BEEA6CA00BA374A /* display_left.png */,
+				1FE738DC0D03E82100C37ADB /* logo.qtz */,
+				1FD3B27C1BF15A000051A741 /* remixRating4@2x.png */,
+				1FCE7F191BEEA6CA00BA374A /* display_right.png */,
+				1FCE7F161BEEA6CA00BA374A /* display_left@2x.png */,
+				1FE738DA0D03E82100C37ADB /* numberlarge1.tiff */,
+				1FD3B27D1BF15A000051A741 /* remixRating5@2x.png */,
+				1FD3B27A1BF15A000051A741 /* remixRating2@2x.png */,
+				1FCE7F171BEEA6CA00BA374A /* display_middle.png */,
+				1FE738DB0D03E82100C37ADB /* numberlarge0.tiff */,
+				1FD3B27B1BF15A000051A741 /* remixRating3@2x.png */,
+				1F30AB7A0D0AFC3800C162A2 /* unknown_composer.png */,
+				1FE738D80D03E82100C37ADB /* numberlarge3.tiff */,
+				1FD3B2781BF15A000051A741 /* remixRating0@2x.png */,
+				1FE738D90D03E82100C37ADB /* numberlarge2.tiff */,
+				1FE738D60D03E82100C37ADB /* numberlarge5.tiff */,
+				1FD3B2791BF15A000051A741 /* remixRating1@2x.png */,
+				1FE738C20D03E82100C37ADB /* timedivider.tiff */,
+				1FE738D70D03E82100C37ADB /* numberlarge4.tiff */,
+				1FE738D40D03E82100C37ADB /* numberlarge7.tiff */,
+				1FE738D50D03E82100C37ADB /* numberlarge6.tiff */,
+				1FEB2CFA0FB724B600AD9F79 /* remixRating1.png */,
+				1FE738D20D03E82100C37ADB /* numberlarge9.tiff */,
+				1FD3B2701BF14DE40051A741 /* SyncToolbarItem.png */,
+				1FD3B26E1BF14C840051A741 /* SoundToolbarItem.tiff */,
+				1FEB2CFB0FB724B600AD9F79 /* remixRating6.png */,
+				1FE738D30D03E82100C37ADB /* numberlarge8.tiff */,
+				1F40A9560D3AAFC300AD3B5D /* minus.tiff */,
 			);
+			name = LegacyImages;
 			sourceTree = "<group>";
 		};
 		6D038C6489B966443225930B /* Extensions */ = {
@@ -747,6 +705,14 @@
 				1FEB2AD90FB5C14900AD9F79 /* SPRemixKwedOrgController.h */,
 			);
 			name = Remixes;
+			sourceTree = "<group>";
+		};
+		832256DCE4EFBE80A9FE1E5F /* Tools */ = {
+			isa = PBXGroup;
+			children = (
+				1F40A5F20D3A364200AD3B5D /* psid64 */,
+			);
+			name = Tools;
 			sourceTree = "<group>";
 		};
 		93BFE08CA4A12D627C7B7E72 /* Devices */ = {
@@ -795,21 +761,21 @@
 		};
 		C20C7F644A7E28B0F987AFCD /* Visualization */ = {
 			isa = PBXGroup;
-			name = Visualization;
 			children = (
-				1F25A4900CFCC6510063F7E7,
-				1F25A4930CFCC6F30063F7E7,
-				1F25A4920CFCC6F30063F7E7,
-				1F51741B0CF9AD6A0064AFA2,
-				1F25A48F0CFCC6510063F7E7,
-				1F51741C0CF9AD6A0064AFA2,
-				DA5578102CDE2063005C2A42,
-				1F25A48D0CFCC5DB0063F7E7,
-				1F25A48C0CFCC5DB0063F7E7,
-				DA5578122CDE20ED005C2A42,
-				DA5578132CDE20ED005C2A42,
-				DA55780F2CDE2063005C2A42,
+				1F25A4900CFCC6510063F7E7 /* SPMixerView.m */,
+				1F25A4930CFCC6F30063F7E7 /* SPFilterControlView.m */,
+				1F25A4920CFCC6F30063F7E7 /* SPFilterControlView.h */,
+				1F51741B0CF9AD6A0064AFA2 /* SPOscilloscopeView.h */,
+				1F25A48F0CFCC6510063F7E7 /* SPMixerView.h */,
+				1F51741C0CF9AD6A0064AFA2 /* SPOscilloscopeView.m */,
+				DA5578102CDE2063005C2A42 /* SPBigOscilloscopeView.m */,
+				1F25A48D0CFCC5DB0063F7E7 /* SPSidRegisterView.m */,
+				1F25A48C0CFCC5DB0063F7E7 /* SPSidRegisterView.h */,
+				DA5578122CDE20ED005C2A42 /* SPOscilloscopeWindowController.h */,
+				DA5578132CDE20ED005C2A42 /* SPOscilloscopeWindowController.m */,
+				DA55780F2CDE2063005C2A42 /* SPBigOscilloscopeView.h */,
 			);
+			name = Visualization;
 			sourceTree = "<group>";
 		};
 		C23108729D1809B8323E9806 /* Configuration */ = {
@@ -845,7 +811,6 @@
 			name = Collections;
 			sourceTree = "<group>";
 		};
-
 		E5E3546FFD3FB6C9E59B3DBC /* Services */ = {
 			isa = PBXGroup;
 			children = (
@@ -858,26 +823,26 @@
 		};
 		E64FF2767B13412AD43515F2 /* Controls */ = {
 			isa = PBXGroup;
-			name = Controls;
 			children = (
-				DAA731AE29E763A300B274D5,
-				DAA731AF29E763A300B274D5,
+				DAA731AE29E763A300B274D5 /* SPGradientBox.h */,
+				DAA731AF29E763A300B274D5 /* SPGradientBox.m */,
 			);
+			name = Controls;
 			sourceTree = "<group>";
 		};
 		FE31DB4E5822F4E7F19BF0E8 /* Resources */ = {
 			isa = PBXGroup;
-			name = Resources;
 			children = (
-				DAB81A1E28686C670075CB8E,
-				630B08E3B29B4B088D36CB6E,
-				1FF0D9650D01D6B100796FBF,
-				089C165CFE840E0CC02AAC07,
-				1F207D1E0D428BBB00BBEF40,
-				1F00F6260D053E2300E91BB9,
-				1F5173E00CF9A9BD0064AFA2,
-				1F41C53D0D5E11A30070C628,
+				DAB81A1E28686C670075CB8E /* Images.xcassets */,
+				630B08E3B29B4B088D36CB6E /* LegacyImages */,
+				1FF0D9650D01D6B100796FBF /* MainMenu.xib */,
+				089C165CFE840E0CC02AAC07 /* InfoPlist.strings */,
+				1F207D1E0D428BBB00BBEF40 /* Preferences.xib */,
+				1F00F6260D053E2300E91BB9 /* StilBrowser.xib */,
+				1F5173E00CF9A9BD0064AFA2 /* InfoWindow.xib */,
+				1F41C53D0D5E11A30070C628 /* Credits.rtf */,
 			);
+			name = Resources;
 			sourceTree = "<group>";
 		};
 		FF85EAEA39AE7983FE9807EC /* Player */ = {
@@ -905,7 +870,7 @@
 				8D11072E0486CEB800E47090 /* Frameworks */,
 				1F17B2480CEF9BC90000EA52 /* Copy Spotlight Plugin */,
 				DAB81A27286870160075CB8E /* Embed Frameworks */,
-				DAB81A2828689CFB0075CB8E /* CopyFiles */,
+				DAB81A2828689CFB0075CB8E /* Embed psid64 */,
 				DA557D622AC6E9F000C02288 /* Embed Foundation Extensions */,
 				DA6570C92869ABA70086C126 /* ShellScript */,
 				50DF127F1F03176563E9BDF6 /* Sign SIDPlayer Dependencies */,
@@ -943,38 +908,38 @@
 
 /* Begin PBXProject section */
 		29B97313FDCFA39411CA2CEA /* Project object */ = {
-			projectReferences = (
-				{
-					ProjectRef = 1F4E759E0CEF9DAC00A5A695;
-					ProductGroup = 1F4E759F0CEF9DAC00A5A695;
-				},
-			);
-			buildConfigurationList = C01FCF4E08A954540054247B;
-			targets = (
-				8D1107260486CEB800E47090,
-				DA557D502AC6E9F000C02288,
-			);
-			developmentRegion = en;
-			knownRegions = (
-				en,
-				Base,
-			);
 			isa = PBXProject;
-			compatibilityVersion = "Xcode 10.0";
-			projectDirPath = "";
 			attributes = {
-				LastUpgradeCheck = 1640;
 				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1640;
 				TargetAttributes = {
 					DA557D502AC6E9F000C02288 = {
 						CreatedOnToolsVersion = 14.0.1;
 					};
 				};
 			};
+			buildConfigurationList = C01FCF4E08A954540054247B /* Build configuration list for PBXProject "SIDPLAY" */;
+			compatibilityVersion = "Xcode 10.0";
+			developmentRegion = en;
 			hasScannedForEncodings = 1;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 29B97314FDCFA39411CA2CEA /* SIDPLAY */;
+			productRefGroup = 1F4E759F0CEF9DAC00A5A695 /* Products */;
+			projectDirPath = "";
+			projectReferences = (
+				{
+					ProductGroup = 1F4E759F0CEF9DAC00A5A695 /* Products */;
+					ProjectRef = 1F4E759E0CEF9DAC00A5A695 /* sidmdplugin.xcodeproj */;
+				},
+			);
 			projectRoot = "";
-			mainGroup = 29B97314FDCFA39411CA2CEA;
-			productRefGroup = 1F4E759F0CEF9DAC00A5A695;
+			targets = (
+				8D1107260486CEB800E47090 /* SIDPLAY */,
+				DA557D502AC6E9F000C02288 /* SIDTuneViewer */,
+			);
 		};
 /* End PBXProject section */
 
@@ -993,54 +958,54 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				1FD3B2841BF15A000051A741,
-				8D11072B0486CEB800E47090,
-				1F5173E20CF9A9BD0064AFA2,
-				1FF0D9670D01D6B100796FBF,
-				1FE738F10D03E82100C37ADB,
-				1FD3B2801BF15A000051A741,
-				1FD3B27F1BF15A000051A741,
-				1FE738FC0D03E82100C37ADB,
-				1FE739010D03E82100C37ADB,
-				1FE739020D03E82100C37ADB,
-				1FCE7F1F1BEEA6CA00BA374A,
-				1FE739030D03E82100C37ADB,
-				1FE739040D03E82100C37ADB,
-				1FE739050D03E82100C37ADB,
-				1FE739060D03E82100C37ADB,
-				1FE739070D03E82100C37ADB,
-				1FE739080D03E82100C37ADB,
-				1FE739090D03E82100C37ADB,
-				1FE7390A0D03E82100C37ADB,
-				1FE7390B0D03E82100C37ADB,
-				1FD3B2831BF15A000051A741,
-				1F00F6280D053E2300E91BB9,
-				1F30AB7B0D0AFC3800C162A2,
-				1FD3B2821BF15A000051A741,
-				1F30AF6E0D0C6E7200C162A2,
-				1F5D1A530D144FBA00BB2D17,
-				1F40A9570D3AAFC400AD3B5D,
-				1F207D200D428BBC00BBEF40,
-				1F41C53F0D5E11A30070C628,
-				1FD3B2851BF15A000051A741,
-				1FD3B2771BF1588D0051A741,
-				1FD3B2761BF1588D0051A741,
-				1FCE7F1D1BEEA6CA00BA374A,
-				DAB81A1F28686C670075CB8E,
-				1FCE7F1E1BEEA6CA00BA374A,
-				1FCE7F1B1BEEA6CA00BA374A,
-				1FCE7F1C1BEEA6CA00BA374A,
-				1FD3B2811BF15A000051A741,
-				1FEB2CFC0FB724B600AD9F79,
-				1FEB2CFD0FB724B600AD9F79,
-				1FD3B26F1BF14C840051A741,
-				1FEB2CFE0FB724B600AD9F79,
-				1FCE7F201BEEA6CA00BA374A,
-				1FEB2CFF0FB724B600AD9F79,
-				1FD3B2711BF14DE40051A741,
-				1FEB2D000FB724B600AD9F79,
-				1FEB2D010FB724B600AD9F79,
-				1FEB2D020FB724B600AD9F79,
+				1FD3B2841BF15A000051A741 /* remixRating5@2x.png in Resources */,
+				8D11072B0486CEB800E47090 /* InfoPlist.strings in Resources */,
+				1F5173E20CF9A9BD0064AFA2 /* InfoWindow.xib in Resources */,
+				1FF0D9670D01D6B100796FBF /* MainMenu.xib in Resources */,
+				1FE738F10D03E82100C37ADB /* timedivider.tiff in Resources */,
+				1FD3B2801BF15A000051A741 /* remixRating1@2x.png in Resources */,
+				1FD3B27F1BF15A000051A741 /* remixRating0@2x.png in Resources */,
+				1FE738FC0D03E82100C37ADB /* psid.icns in Resources */,
+				1FE739010D03E82100C37ADB /* numberlarge9.tiff in Resources */,
+				1FE739020D03E82100C37ADB /* numberlarge8.tiff in Resources */,
+				1FCE7F1F1BEEA6CA00BA374A /* display_right.png in Resources */,
+				1FE739030D03E82100C37ADB /* numberlarge7.tiff in Resources */,
+				1FE739040D03E82100C37ADB /* numberlarge6.tiff in Resources */,
+				1FE739050D03E82100C37ADB /* numberlarge5.tiff in Resources */,
+				1FE739060D03E82100C37ADB /* numberlarge4.tiff in Resources */,
+				1FE739070D03E82100C37ADB /* numberlarge3.tiff in Resources */,
+				1FE739080D03E82100C37ADB /* numberlarge2.tiff in Resources */,
+				1FE739090D03E82100C37ADB /* numberlarge1.tiff in Resources */,
+				1FE7390A0D03E82100C37ADB /* numberlarge0.tiff in Resources */,
+				1FE7390B0D03E82100C37ADB /* logo.qtz in Resources */,
+				1FD3B2831BF15A000051A741 /* remixRating4@2x.png in Resources */,
+				1F00F6280D053E2300E91BB9 /* StilBrowser.xib in Resources */,
+				1F30AB7B0D0AFC3800C162A2 /* unknown_composer.png in Resources */,
+				1FD3B2821BF15A000051A741 /* remixRating3@2x.png in Resources */,
+				1F30AF6E0D0C6E7200C162A2 /* dragBadge.tiff in Resources */,
+				1F5D1A530D144FBA00BB2D17 /* notfound.png in Resources */,
+				1F40A9570D3AAFC400AD3B5D /* minus.tiff in Resources */,
+				1F207D200D428BBC00BBEF40 /* Preferences.xib in Resources */,
+				1F41C53F0D5E11A30070C628 /* Credits.rtf in Resources */,
+				1FD3B2851BF15A000051A741 /* remixRating6@2x.png in Resources */,
+				1FD3B2771BF1588D0051A741 /* fingerCursor@2x.png in Resources */,
+				1FD3B2761BF1588D0051A741 /* fingerCursor.png in Resources */,
+				1FCE7F1D1BEEA6CA00BA374A /* display_middle.png in Resources */,
+				DAB81A1F28686C670075CB8E /* Images.xcassets in Resources */,
+				1FCE7F1E1BEEA6CA00BA374A /* display_middle@2x.png in Resources */,
+				1FCE7F1B1BEEA6CA00BA374A /* display_left.png in Resources */,
+				1FCE7F1C1BEEA6CA00BA374A /* display_left@2x.png in Resources */,
+				1FD3B2811BF15A000051A741 /* remixRating2@2x.png in Resources */,
+				1FEB2CFC0FB724B600AD9F79 /* remixRating2.png in Resources */,
+				1FEB2CFD0FB724B600AD9F79 /* remixRating0.png in Resources */,
+				1FD3B26F1BF14C840051A741 /* SoundToolbarItem.tiff in Resources */,
+				1FEB2CFE0FB724B600AD9F79 /* remixRating4.png in Resources */,
+				1FCE7F201BEEA6CA00BA374A /* display_right@2x.png in Resources */,
+				1FEB2CFF0FB724B600AD9F79 /* remixRating5.png in Resources */,
+				1FD3B2711BF14DE40051A741 /* SyncToolbarItem.png in Resources */,
+				1FEB2D000FB724B600AD9F79 /* remixRating3.png in Resources */,
+				1FEB2D010FB724B600AD9F79 /* remixRating1.png in Resources */,
+				1FEB2D020FB724B600AD9F79 /* remixRating6.png in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1095,50 +1060,50 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				90293CE11F07DB1DD536D74F,
-				C1C135846A41C7AC0DF3D78D,
-				AB89E987CB468D88F1839B7B,
-				0966940DF29F89109917B514,
-				E29A976E9841804041FAC4E0,
-				CFD11DF6F92A9128EE774D5C,
-				29C675F910DCA2C04E079939,
-				80F26A116C10E042A1481329,
-				A6325D433FC86633C3C16968,
-				AB4632B9B0A7558114124E13,
-				724E6CC3E55195B1D38FE83E,
-				9E59E819F0297841218B41BA,
-				515B6C1F0F14AE0CDCDA6159,
-				2F71F592FDDE34D91F1E8E20,
-				E4BCE933F8BBEA02AABBB7D0,
-				FB3B8A42D2198AF8630A9EE5,
-				0740807F3295F62F94021D14,
-				1E29A1E47AD15F687AC0B2F9,
-				5B637FAFCB37975E52D7BF3A,
-				84801965FF2F8A268BCF4191,
-				BBC3033FD32318519DD6A608,
-				E2ECB2E205A27580F8F0A909,
-				A4452447818C2AF0ADFFBFC3,
-				63FC05994582807DEE553D9F,
-				EB72B96E1756419FA7491DC9,
-				8B21389644CD5A89BF824C86,
-				534ABAC4E2E1A70686AA6F4C,
-				6F48DFF3F16EFF08F0C42FF9,
-				869780980D0669622ED310E3,
-				C3C2464A90735A8071CD4D19,
-				8C1F5070A2253C2E46233C33,
-				63C240F3463F3F9A7C020F62,
-				C80925D0D91D16780B843298,
-				91AA0DDFD303D0A819529F7A,
-				E4D9469920EE4D9AE1B0ECF9,
-				DEAA809AB4EA262914545949,
-				AEEBCBCECC171A2E92E507FA,
-				78C42FBF02CCEA91E16A8435,
-				81534C546F8187AFAA1B9DE9,
-				B0D72FEC372E245D30195F80,
-				E4B1AC1A872AD92AED2AF514,
-				DA58073E30AFB59300C2B4D3,
-				DA58073F30AFB59300C2B4D3,
-				DA58074030AFB59300C2B4D3,
+				90293CE11F07DB1DD536D74F /* SPApplicationStorageController.m in Sources */,
+				C1C135846A41C7AC0DF3D78D /* main.m in Sources */,
+				AB89E987CB468D88F1839B7B /* SPExportController.m in Sources */,
+				0966940DF29F89109917B514 /* SPExportOptionsPanel.m in Sources */,
+				E29A976E9841804041FAC4E0 /* SPExportTaskWindow.m in Sources */,
+				CFD11DF6F92A9128EE774D5C /* SPExporter.m in Sources */,
+				29C675F910DCA2C04E079939 /* SPBrowserDataSource.m in Sources */,
+				80F26A116C10E042A1481329 /* SPBrowserItem.m in Sources */,
+				A6325D433FC86633C3C16968 /* SPBrowserState.m in Sources */,
+				AB4632B9B0A7558114124E13 /* SPSourceListCell.m in Sources */,
+				724E6CC3E55195B1D38FE83E /* SPSourceListDataSource.m in Sources */,
+				9E59E819F0297841218B41BA /* SPSourceListItem.m in Sources */,
+				515B6C1F0F14AE0CDCDA6159 /* SPMiniPlayerWindow.m in Sources */,
+				2F71F592FDDE34D91F1E8E20 /* SPPlayerWindow.mm in Sources */,
+				E4BCE933F8BBEA02AABBB7D0 /* SPStatusDisplayView.m in Sources */,
+				FB3B8A42D2198AF8630A9EE5 /* SPPlaylist.m in Sources */,
+				0740807F3295F62F94021D14 /* SPPlaylistItem.m in Sources */,
+				1E29A1E47AD15F687AC0B2F9 /* SPPredicateEditor.m in Sources */,
+				5B637FAFCB37975E52D7BF3A /* SPPredicateEditorController.m in Sources */,
+				84801965FF2F8A268BCF4191 /* SPSimplePlaylist.m in Sources */,
+				BBC3033FD32318519DD6A608 /* SPSmartPlaylist.m in Sources */,
+				E2ECB2E205A27580F8F0A909 /* SPPreferencesController.m in Sources */,
+				A4452447818C2AF0ADFFBFC3 /* SPRemixKwedOrgController.m in Sources */,
+				63FC05994582807DEE553D9F /* SPStilBrowserController.m in Sources */,
+				EB72B96E1756419FA7491DC9 /* SPComposerPhotoView.m in Sources */,
+				8B21389644CD5A89BF824C86 /* SPInfoContainerView.m in Sources */,
+				534ABAC4E2E1A70686AA6F4C /* SPInfoView.m in Sources */,
+				6F48DFF3F16EFF08F0C42FF9 /* SPInfoWindowController.m in Sources */,
+				869780980D0669622ED310E3 /* SPTuneInfoView.m in Sources */,
+				C3C2464A90735A8071CD4D19 /* SPBigOscilloscopeView.m in Sources */,
+				8C1F5070A2253C2E46233C33 /* SPFilterControlView.m in Sources */,
+				63C240F3463F3F9A7C020F62 /* SPMixerView.m in Sources */,
+				C80925D0D91D16780B843298 /* SPOscilloscopeView.m in Sources */,
+				91AA0DDFD303D0A819529F7A /* SPOscilloscopeWindowController.m in Sources */,
+				E4D9469920EE4D9AE1B0ECF9 /* SPSidRegisterView.m in Sources */,
+				DEAA809AB4EA262914545949 /* SPCollectionUtilities.m in Sources */,
+				AEEBCBCECC171A2E92E507FA /* USBDeviceWatcher.m in Sources */,
+				78C42FBF02CCEA91E16A8435 /* SongLengthDatabase.m in Sources */,
+				81534C546F8187AFAA1B9DE9 /* SPColorProvider.m in Sources */,
+				B0D72FEC372E245D30195F80 /* NSImage+FlipImage.m in Sources */,
+				E4B1AC1A872AD92AED2AF514 /* SPGradientBox.m in Sources */,
+				DA58073E30AFB59300C2B4D3 /* AudioCoreDriverNew.mm in Sources */,
+				DA58073F30AFB59300C2B4D3 /* PlayerUsbWorker.m in Sources */,
+				DA58074030AFB59300C2B4D3 /* SPPlaybackSession.mm in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1146,12 +1111,12 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				BDD3DB2E28D205BB8852E9A8,
-				99A6D06947CD078F2D6D046E,
-				08E424AFD191DD7CC03DCD8C,
-				D24EBDD7ECADDF1AEB4DB469,
-				5084C548C8FDE6CF8FD7A891,
-				C55E328F2F3C2D2D5FC2DC6C,
+				BDD3DB2E28D205BB8852E9A8 /* PVScopeView.m in Sources */,
+				99A6D06947CD078F2D6D046E /* PlayerWrapper.mm in Sources */,
+				08E424AFD191DD7CC03DCD8C /* PreviewViewController.m in Sources */,
+				D24EBDD7ECADDF1AEB4DB469 /* AudioCoreDriverNew.mm in Sources */,
+				5084C548C8FDE6CF8FD7A891 /* PlayerUsbWorker.m in Sources */,
+				C55E328F2F3C2D2D5FC2DC6C /* SPPlaybackSession.mm in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1671,16 +1636,6 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
-
-
-		832256DCE4EFBE80A9FE1E5F = {
-			isa = PBXGroup;
-			name = Tools;
-			children = (
-				1F40A5F20D3A364200AD3B5D,
-			);
-			sourceTree = "<group>";
-		};
 	};
 	rootObject = 29B97313FDCFA39411CA2CEA /* Project object */;
 }
