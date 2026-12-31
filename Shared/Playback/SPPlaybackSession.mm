@@ -137,10 +137,15 @@ static NSString *SPPlaybackBackendName(SIDBackend backend)
     @synchronized(self) {
         _settings = *settings;
         SIDPlayerConfiguration *configuration = [self configurationForSettings:settings];
+        const BOOL automatic = self.allowsHardwareOutput &&
+            [[NSUserDefaults standardUserDefaults] integerForKey:@"SPPlaybackBackend"] == 0;
+        // applyConfiguration: restarts the loaded tune. After software fallback,
+        // load the new tune in software before testing its USB requirements.
+        const BOOL tryHardwareAfterLoad = automatic && _engine.isTuneLoaded && !_engine.isHardwareOutput;
+        NSArray<NSNumber *> *hardware = @[@(SIDBackendUSBSIDPico), @(SIDBackendSIDBlaster)];
         NSArray<NSNumber *> *backends = @[@(configuration.backend)];
-        if (self.allowsHardwareOutput &&
-            [[NSUserDefaults standardUserDefaults] integerForKey:@"SPPlaybackBackend"] == 0) {
-            backends = @[@(SIDBackendUSBSIDPico), @(SIDBackendSIDBlaster), @(SIDBackendReSIDfp)];
+        if (automatic && !tryHardwareAfterLoad) {
+            backends = [hardware arrayByAddingObject:@(SIDBackendReSIDfp)];
         }
         BOOL loaded = NO;
         for (NSNumber *backend in backends) {
@@ -161,10 +166,19 @@ static NSString *SPPlaybackBackendName(SIDBackend backend)
             NSLog(@"SID playback load failed: %@", _lastError.localizedDescription);
             return NO;
         }
-        _data = [data mutableCopy];
-        _metadata = _engine.tuneMetadata;
         _tempo = 50;
         [_engine setFastForwardMultiplier:1 error:NULL];
+        if (tryHardwareAfterLoad) {
+            // A failed hardware configuration leaves the software session intact.
+            for (NSNumber *backend in hardware) {
+                NSError *error = nil;
+                configuration.backend = (SIDBackend)backend.integerValue;
+                if ([_engine applyConfiguration:configuration error:&error]) break;
+                NSLog(@"SIDPLAY: %@ configuration failed: %@", SPPlaybackBackendName(configuration.backend), error.localizedDescription);
+            }
+        }
+        _data = [data mutableCopy];
+        _metadata = _engine.tuneMetadata;
         return YES;
     }
 }
